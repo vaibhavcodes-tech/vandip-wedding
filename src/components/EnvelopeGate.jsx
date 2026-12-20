@@ -134,21 +134,46 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               </svg>
             </motion.div>
 
-            {/* Sacred Header Text cleanly inside wide top V-flap */}
+            {/* Sacred Header Text — inverted-triangle layout shaped to fit the V-flap naturally */}
             <motion.div
-              className="pointer-events-none safe-top absolute inset-x-0 top-5 flex flex-col items-center px-6 text-center"
+              className="pointer-events-none safe-top absolute inset-x-0 top-6 flex flex-col items-center px-10 text-center"
               animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? -18 : 0 }}
               transition={{ duration: 0.45 }}
             >
-              <span className="font-cinzel text-[9.5px] tracking-[0.36em] uppercase text-[#E8CC82]/90">
+              {/* Soft invisible radial darkening behind text so letters read sharply over embossed roses */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-6 left-1/2 h-56 w-72 -translate-x-1/2"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at 50% 42%, rgba(28, 4, 10, 0.58) 0%, rgba(28, 4, 10, 0) 70%)',
+                }}
+              />
+
+              <span className="font-cinzel relative text-[10px] font-medium tracking-[0.38em] uppercase text-[#F2D992] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
                 Wedding Invitation
               </span>
-              <div className="mt-1.5 h-px w-14 bg-gradient-to-r from-transparent via-[#E8CC82]/65 to-transparent" />
-              <p className="font-script mt-1 p-0 text-[1.95rem] leading-[1.35] text-[#FBF2DD] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[2.2rem]">
-                {WEDDING.groom} &amp; {WEDDING.bride}
-              </p>
-              <p className="font-cinzel text-[10px] tracking-[0.26em] text-[#E8CC82]/85">
-                {WEDDING.shortDate}
+
+              <div className="relative mt-2.5 flex items-center gap-2.5">
+                <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#E8CC82]/80" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
+                <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/80" />
+              </div>
+
+              <div className="relative mt-2 flex flex-col items-center">
+                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.26] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
+                  {WEDDING.groom}
+                </p>
+                <span className="font-serif-editorial -my-2 text-[1.15rem] italic text-[#E8CC82] drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">
+                  &amp;
+                </span>
+                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.26] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
+                  {WEDDING.bride}
+                </p>
+              </div>
+
+              <p className="font-cinzel relative mt-2.5 rounded-full border border-[#E8CC82]/35 bg-[#2A060E]/45 px-3.5 py-1 text-[10px] font-medium tracking-[0.28em] text-[#F5E2AA] backdrop-blur-[2px]">
+                01 &bull; 02 &bull; 2027
               </p>
             </motion.div>
 
