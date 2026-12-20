@@ -108,9 +108,6 @@ export default function App() {
           <SaveTheDate />
           <CoupleGallery />
           <EventsTimeline />
-
-          <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-[#C49A45]/55 to-transparent" />
-
           <VenuesSection />
           <ClosingWreath />
         </main>

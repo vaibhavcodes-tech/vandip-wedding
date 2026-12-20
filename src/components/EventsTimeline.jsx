@@ -34,8 +34,11 @@ export default function EventsTimeline() {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="functions" className="relative overflow-hidden px-6 py-16 text-center">
-      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-24 sm:w-28" opacity="opacity-70" />
+    <section
+      id="functions"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F6EEE3]/75 to-[#FAF6F0] px-6 py-16 text-center"
+    >
+      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-24 sm:w-28" opacity="opacity-65" />
       {/* Burgundy & Gold Botanical Floral Crown Divider (Ref 2 inspired) */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}

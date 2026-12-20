@@ -4,13 +4,23 @@ import { WEDDING } from '../data/weddingData';
 
 export default function ClosingWreath() {
   return (
-    <section className="relative flex min-h-[78svh] flex-col items-center justify-center overflow-hidden bg-[#2B0710] px-6 py-16 text-center text-[#FAF6F0]">
-      {/* Subtle golden vignette glow */}
+    <section className="relative flex min-h-[84svh] flex-col items-center justify-center overflow-hidden bg-[#2B0710] px-6 pt-32 pb-16 text-center text-[#FAF6F0]">
+      {/* Silky multi-stop gradient dissolve from Ivory VenuesSection directly into Velvet Wine (#FAF6F0 → #2B0710) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-36 sm:h-40"
+        style={{
+          background:
+            'linear-gradient(to bottom, #FAF6F0 0%, #EFE2D5 14%, #D7B9B1 30%, #A16A73 48%, #682836 68%, #3F101B 86%, #2B0710 100%)',
+        }}
+      />
+
+      {/* Subtle golden vignette glow behind wreath */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(212, 171, 83, 0.14) 0%, rgba(43, 7, 16, 0) 60%)',
+            'radial-gradient(circle at 50% 56%, rgba(212, 171, 83, 0.16) 0%, rgba(43, 7, 16, 0) 58%)',
         }}
       />
 

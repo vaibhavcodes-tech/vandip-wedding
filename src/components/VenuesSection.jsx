@@ -5,8 +5,11 @@ import { WEDDING } from '../data/weddingData';
 
 export default function VenuesSection() {
   return (
-    <section id="venues" className="relative overflow-hidden px-6 py-16 text-center">
-      <FloralCorners positions={['top-left', 'bottom-right']} size="w-28 sm:w-32" opacity="opacity-75" />
+    <section
+      id="venues"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F7EFE4] to-[#FAF6F0] px-6 pt-16 pb-14 text-center"
+    >
+      <FloralCorners positions={['top-left']} size="w-28 sm:w-32" opacity="opacity-70" />
       <div>
         <motion.p
           initial={{ opacity: 0, x: -38 }}
