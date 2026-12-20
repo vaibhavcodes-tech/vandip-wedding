@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import FloralCorners from './FloralCorners';
 import { WEDDING } from '../data/weddingData';
 
 // February 2027 starts on Monday (index 1 if Sunday=0)
@@ -36,7 +35,6 @@ export default function SaveTheDate() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F5EDE1]/70 to-[#FAF6F0] px-6 py-16 text-center">
-      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-28 sm:w-32" opacity={0.8} />
       {/* Ornate Modern Gold Arch Card (Ref 1 inspired) */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
