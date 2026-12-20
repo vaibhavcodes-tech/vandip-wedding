@@ -8,25 +8,26 @@ export default function VenuesSection() {
   return (
     <section
       id="venues"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F7EFE4] to-[#FAF6F0] px-6 pt-16 pb-14 text-center"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F7EFE4] to-[#FAF6F0] px-6 pt-6 pb-14 text-center"
     >
-      {/* Both left & right mirrored floral corner sprays (properly angled via fixed FloralCorners) */}
+      {/* Both left & right mirrored floral corner sprays */}
       <FloralCorners positions={['top-left', 'top-right']} size="w-28 sm:w-32" opacity={0.8} />
 
-      {/* Big centered botanical floral crown matching Functions header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16, scale: 0.94 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto mb-2 max-w-[300px]"
+      {/* Big centered botanical floral crown rotated 180° upward right between the corner roses */}
+      <div
+        className="relative z-10 mx-auto mb-4 max-w-[300px]"
+        style={{ transform: 'rotate(180deg)' }}
       >
-        <img
+        <motion.img
           src={floralCrown}
           alt="Floral botanical ornament"
-          className="mx-auto w-full object-contain drop-shadow-[0_4px_12px_rgba(74,14,28,0.08)] select-none"
+          initial={{ opacity: 0, y: 12, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto block w-full object-contain drop-shadow-[0_4px_12px_rgba(74,14,28,0.08)] select-none"
         />
-      </motion.div>
+      </div>
 
       <div className="relative z-10">
         <motion.p
