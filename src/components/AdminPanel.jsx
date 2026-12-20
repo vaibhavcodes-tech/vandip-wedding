@@ -57,65 +57,7 @@ const SECTIONS = [
       },
     ],
   },
-  {
-    group: 'Opening & Backgrounds',
-    items: [
-      {
-        id: 'envelope-bg',
-        label: 'Envelope & Save-the-Date Background',
-        ratio: '3:4 Vertical',
-        mimeType: 'image/jpeg',
-        maxDimension: 1280,
-        quality: 0.84,
-      },
-      {
-        id: 'temple-arch',
-        label: 'Slide 1 — Temple Archway Backdrop',
-        ratio: '9:16 Vertical',
-        mimeType: 'image/jpeg',
-        maxDimension: 1400,
-        quality: 0.85,
-      },
-    ],
-  },
-  {
-    group: 'Sacred & Floral Artwork (Transparent PNG)',
-    items: [
-      {
-        id: 'ganpati',
-        label: 'Lord Ganesha Motif',
-        ratio: 'Transparent PNG',
-        mimeType: 'image/png',
-        maxDimension: 820,
-        transparent: true,
-      },
-      {
-        id: 'floral-crown',
-        label: 'Floral Crown Divider',
-        ratio: 'Transparent PNG',
-        mimeType: 'image/png',
-        maxDimension: 960,
-        transparent: true,
-      },
-      {
-        id: 'floral-corner',
-        label: 'Corner Rose Spray',
-        ratio: 'Transparent PNG',
-        mimeType: 'image/png',
-        maxDimension: 800,
-        transparent: true,
-      },
-    ],
-  },
 ];
-
-const CHECKER_STYLE = {
-  backgroundImage:
-    'linear-gradient(45deg, #e7ded2 25%, transparent 25%), linear-gradient(-45deg, #e7ded2 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e7ded2 75%), linear-gradient(-45deg, transparent 75%, #e7ded2 75%)',
-  backgroundSize: '18px 18px',
-  backgroundPosition: '0 0, 0 9px, 9px -9px, -9px 0px',
-  backgroundColor: '#f8f4ed',
-};
 
 async function callAdminApi(payload) {
   const res = await fetch('/api/admin', {
@@ -209,16 +151,11 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-[#C49A45]/35 bg-[#FAF6F0] shadow-[0_8px_24px_rgba(43,7,16,0.12)]">
       {/* Image Preview */}
-      <div
-        className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[#C49A45]/25"
-        style={item.transparent ? CHECKER_STYLE : { backgroundColor: '#EFE6DA' }}
-      >
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[#C49A45]/25 bg-[#EFE6DA]">
         <img
           src={previewSrc}
           alt={item.label}
-          className={`h-full w-full ${
-            item.transparent ? 'object-contain p-3' : 'object-cover object-top'
-          }`}
+          className="h-full w-full object-cover object-top"
         />
         {pending ? (
           <span className="absolute top-2.5 left-2.5 rounded-full bg-[#4A0E1C] px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase text-[#F7E09E] shadow">
@@ -351,7 +288,6 @@ export default function AdminPanel() {
   const [inputPassword, setInputPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
-  const [storageReady, setStorageReady] = useState(true);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
 
@@ -360,9 +296,8 @@ export default function AdminPanel() {
     if (!saved) return;
     setAuthLoading(true);
     callAdminApi({ action: 'verify', password: saved })
-      .then((res) => {
+      .then(() => {
         setPassword(saved);
-        setStorageReady(res.storageReady !== false);
         setAuthenticated(true);
         refresh();
       })
@@ -377,10 +312,9 @@ export default function AdminPanel() {
     setAuthError('');
     setAuthLoading(true);
     try {
-      const res = await callAdminApi({ action: 'verify', password: inputPassword });
+      await callAdminApi({ action: 'verify', password: inputPassword });
       sessionStorage.setItem(SESSION_KEY, inputPassword);
       setPassword(inputPassword);
-      setStorageReady(res.storageReady !== false);
       setAuthenticated(true);
       setInputPassword('');
       refresh();
@@ -505,28 +439,7 @@ export default function AdminPanel() {
           </div>
         ) : (
           /* DASHBOARD */
-          <div className="space-y-10">
-            {!storageReady && (
-              <div className="flex items-start gap-2 rounded-2xl border border-amber-500/50 bg-amber-50 px-5 py-3.5 text-[12.5px] text-amber-900">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  Storage is not connected yet — in Vercel open <strong>Storage → Create Database → Blob</strong> and redeploy once to enable live saving.
-                </span>
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E8CC82]/30 bg-[#FAF6F0]/95 px-5 py-3.5 text-[12.5px] text-[#4A0E1C]">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" />
-                <span>
-                  Tap <strong>Change Image</strong> on any section below, then <strong>Save Live</strong>.
-                </span>
-              </div>
-              <span className="text-[11px] text-[#7D6164]">
-                Updates instantly for every guest
-              </span>
-            </div>
-
+          <div className="space-y-8">
             {SECTIONS.map((section) => (
               <div key={section.group}>
                 <div className="mb-4 flex items-center gap-3">
@@ -536,7 +449,7 @@ export default function AdminPanel() {
                   <span className="h-px flex-1 bg-gradient-to-r from-[#E8CC82]/45 to-transparent" />
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {section.items.map((item) => (
                     <ImageSlotCard
                       key={item.id}
