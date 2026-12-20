@@ -6,7 +6,7 @@ import { WEDDING } from '../data/weddingData';
 
 export default function GanpatiHero() {
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden px-10 pt-[25%] pb-28 text-center sm:aspect-[9/16] sm:min-h-[820px] sm:pt-[23%] sm:pb-36">
+    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-10 pt-[28%] pb-32 text-center sm:aspect-[9/16] sm:min-h-[820px] sm:pt-[24%] sm:pb-36">
       {/* Full Royal Carved Temple Archway — object-bottom keeps full swans & water reflections intact */}
       <img
         src={templeArch}
@@ -43,25 +43,26 @@ export default function GanpatiHero() {
         }}
       />
 
-      {/* Top Sacred Invocation — sits cleanly INSIDE the open ivory arch well below the scalloped stone border */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.85, delay: 0.2 }}
-        className="relative z-10 flex max-w-[230px] flex-col items-center"
-      >
-        <p className="font-cinzel text-[10px] leading-snug font-semibold tracking-[0.16em] uppercase text-[#6D4B12] sm:text-[11px]">
-          {WEDDING.invocations.topSacred[0]}
-        </p>
-        <div className="mt-1.5 flex items-center gap-2">
-          <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#C49A45]/80" />
-          <span className="h-1 w-1 rotate-45 bg-[#C49A45]" />
-          <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#C49A45]/80" />
-        </div>
-      </motion.div>
+      {/* Grouped Center Content — keeps SHREE GANESHAYA NAMAH locked right above Ganesha on every phone size */}
+      <div className="relative z-10 flex flex-col items-center">
+        {/* Top Sacred Invocation — guaranteed clear of the scalloped arch edge */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.2 }}
+          className="mb-3 flex max-w-[230px] flex-col items-center"
+        >
+          <p className="font-cinzel text-[10px] leading-snug font-semibold tracking-[0.16em] uppercase text-[#6D4B12] sm:text-[11px]">
+            {WEDDING.invocations.topSacred[0]}
+          </p>
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#C49A45]/80" />
+            <span className="h-1 w-1 rotate-45 bg-[#C49A45]" />
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#C49A45]/80" />
+          </div>
+        </motion.div>
 
-      {/* Center Lord Ganesha Transparent PNG Floating inside Temple Arch */}
-      <div className="relative z-10 my-2 flex flex-col items-center">
+        {/* Lord Ganesha Transparent PNG Floating inside Temple Arch */}
         <div className="relative flex h-40 w-40 items-center justify-center sm:h-44 sm:w-44">
           <div
             className="animate-pulse-halo pointer-events-none absolute inset-0 rounded-full"
@@ -89,7 +90,7 @@ export default function GanpatiHero() {
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.55 }}
-          className="mt-1.5 flex items-center gap-2.5"
+          className="mt-2.5 flex items-center gap-2.5"
         >
           <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#C49A45]" />
           <span className="h-1.5 w-1.5 rotate-45 border border-[#C49A45] bg-[#FAF6F0]" />
@@ -97,7 +98,7 @@ export default function GanpatiHero() {
         </motion.div>
 
         {/* Sacred Shloka Blessing (left/right slide-in) */}
-        <div className="mt-2.5 max-w-[260px] sm:max-w-[278px]">
+        <div className="mt-3 max-w-[260px] sm:max-w-[278px]">
           <motion.p
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
@@ -110,30 +111,30 @@ export default function GanpatiHero() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.85, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2 text-[10.5px] leading-relaxed font-medium tracking-wide text-[#523639] drop-shadow-[0_1px_6px_rgba(255,250,240,0.9)] sm:text-[11px]"
+            className="mt-2.5 text-[10.5px] leading-relaxed font-medium tracking-wide text-[#523639] drop-shadow-[0_1px_6px_rgba(255,250,240,0.9)] sm:text-[11px]"
           >
             {WEDDING.invocations.graceLine}
           </motion.p>
         </div>
-      </div>
 
-      {/* Gentle Scroll Indicator positioned cleanly above the swan pond */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.15, duration: 0.7 }}
-        className="relative z-10 mt-1 flex flex-col items-center gap-0.5"
-      >
-        <span className="font-cinzel rounded-full bg-[#FAF6F0]/75 px-3 py-0.5 text-[8.5px] font-semibold tracking-[0.26em] uppercase text-[#6D4B12] backdrop-blur-[2px]">
-          Scroll to Explore
-        </span>
+        {/* Gentle Scroll Indicator positioned cleanly above the swan pond */}
         <motion.div
-          animate={{ y: [0, 4, 0] }}
-          transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.15, duration: 0.7 }}
+          className="mt-6 flex flex-col items-center gap-0.5"
         >
-          <ChevronDown className="h-3.5 w-3.5 text-[#7A5416]" />
+          <span className="font-cinzel rounded-full bg-[#FAF6F0]/75 px-3 py-0.5 text-[8.5px] font-semibold tracking-[0.26em] uppercase text-[#6D4B12] backdrop-blur-[2px]">
+            Scroll to Explore
+          </span>
+          <motion.div
+            animate={{ y: [0, 4, 0] }}
+            transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <ChevronDown className="h-3.5 w-3.5 text-[#7A5416]" />
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
