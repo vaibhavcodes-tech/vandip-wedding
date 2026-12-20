@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --maroon: #4a0e1c;
+  --maroon-deep: #2b0710;
+  --maroon-soft: #6d1c2e;
+  --ivory: #faf6f0;
+  --cream: #f2e9dc;
+  --gold: #c49a45;
+  --gold-light: #e8cc82;
+  --gold-dark: #967028;
+  --rose: #a95c6e;
+  --ink: #2f1d1e;
+  --ink-muted: #6e5255;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--maroon-deep);
+    color: var(--ink);
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer components {
+  .font-serif-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  }
+
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    line-height: 1.42;
+    padding: 0.14em 0.18em 0.2em;
+  }
+
+  .font-sans-modern {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  /* Luxury Handmade Linen/Cotton Paper Surface */
+  .paper-ivory {
+    background-color: var(--ivory);
+    background-image:
+      radial-gradient(rgba(196, 154, 69, 0.045) 1px, transparent 0),
+      radial-gradient(rgba(74, 14, 28, 0.025) 1px, transparent 0),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(242, 233, 220, 0.35) 100%);
+    background-size: 28px 28px, 19px 19px, 100% 100%;
+    background-position: 0 0, 14px 10px, 0 0;
+  }
+
+  /* Subtle metallic antique gold text (expanded paint box prevents script swash clipping) */
+  .text-gold-gradient {
+    display: inline-block;
+    padding: 0.26em 0.34em 0.34em;
+    margin: -0.26em -0.34em -0.34em;
+    background: linear-gradient(135deg, #9f7529 0%, #e8cc82 38%, #c49a45 62%, #8e6720 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+/* Metallic gold foil bar/border */
+.bg-gold-foil {
+  background: linear-gradient(135deg, #a67c2e 0%, #ead18d 45%, #c49a45 75%, #8f6821 100%);
+}
+
+/* 3D antique gold wax seal */
+.wax-seal {
+  background: radial-gradient(circle at 32% 28%, #f4df9c 0%, #d4ab53 32%, #a87b29 68%, #6d4b12 100%);
+  box-shadow:
+    0 12px 28px rgba(15, 2, 5, 0.55),
+    0 2px 6px rgba(15, 2, 5, 0.4),
+    inset 0 2px 4px rgba(255, 244, 204, 0.65),
+    inset 0 -4px 8px rgba(74, 48, 8, 0.65);
+}
+
+.wax-seal-inner {
+  box-shadow:
+    inset 0 2px 5px rgba(74, 48, 8, 0.55),
+    0 1px 1px rgba(255, 244, 204, 0.5);
+}
+
+/* Deckled handmade paper border accent */
+.deckled-frame {
+  box-shadow:
+    0 0 0 1px rgba(196, 154, 69, 0.25),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Keyframes for gentle shimmer, pulse & petal float */
+@keyframes pulse-halo {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+@keyframes seal-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 12px 28px rgba(15, 2, 5, 0.55),
+      0 0 0 0 rgba(232, 204, 130, 0.45),
+      inset 0 2px 4px rgba(255, 244, 204, 0.65),
+      inset 0 -4px 8px rgba(74, 48, 8, 0.65);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow:
+      0 16px 34px rgba(15, 2, 5, 0.65),
+      0 0 0 14px rgba(232, 204, 130, 0),
+      inset 0 2px 4px rgba(255, 244, 204, 0.75),
+      inset 0 -4px 8px rgba(74, 48, 8, 0.65);
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 36px), 106vh, 0) rotate(var(--drift-rot, 240deg));
+    opacity: 0;
+  }
+}
+
+@keyframes heart-beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+}
+
+.animate-pulse-halo {
+  animation: pulse-halo 4.8s ease-in-out infinite;
+}
+
+.animate-seal-breathe {
+  animation: seal-breathe 2.6s ease-in-out infinite;
+}
+
+.animate-heart-beat {
+  animation: heart-beat 1.8s ease-in-out infinite;
+}
+
+/* Blend light ivory artwork seamlessly into the ivory paper */
+.blend-ivory {
+  mix-blend-mode: multiply;
+}
+
+/* Hide scrollbars cleanly for horizontal swipe gallery */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area helpers for notched phones */
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-halo,
+  .animate-seal-breathe,
+  .animate-heart-beat {
+    animation: none;
+  }
+}
