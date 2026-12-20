@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { del, list, put } from '@vercel/blob';
-import { readImageManifest } from './images.js';
+import { getBlobAuth, readImageManifest } from './images.js';
 
 const MANIFEST_PATH = 'wedding-config/images.json';
 
@@ -26,14 +26,17 @@ function safePasswordMatch(input, expected) {
   return crypto.timingSafeEqual(a, b);
 }
 
-async function deleteOldSlotBlobs(slotId, keepPathname) {
+async function deleteOldSlotBlobs(slotId, keepPathname, authOptions) {
   try {
-    const { blobs } = await list({ prefix: `wedding-images/${slotId}-` });
+    const { blobs } = await list({
+      prefix: `wedding-images/${slotId}-`,
+      ...authOptions,
+    });
     const urlsToDelete = blobs
       .filter((b) => b.url && b.pathname !== keepPathname)
       .map((b) => b.url);
     if (urlsToDelete.length > 0) {
-      await del(urlsToDelete);
+      await del(urlsToDelete, authOptions);
     }
   } catch {
     // Non-fatal — manifest update already succeeded
@@ -69,16 +72,24 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Incorrect password. Please try again.' });
   }
 
+  const auth = getBlobAuth();
+
   if (action === 'verify') {
     return res.status(200).json({
       ok: true,
-      storageReady: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      storageReady: auth.ready,
     });
   }
 
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  if (!auth.ready) {
+    const hasAnyBlobVar = Object.keys(process.env).filter((k) =>
+      /BLOB|STORE_ID|OIDC/i.test(k)
+    );
+    const hint = hasAnyBlobVar.length
+      ? ` Found env keys: ${hasAnyBlobVar.join(', ')}.`
+      : ' No BLOB_READ_WRITE_TOKEN or BLOB_STORE_ID found in Production.';
     return res.status(500).json({
-      error: 'Vercel Blob storage is not connected yet. Redeploy once in Vercel.',
+      error: `Vercel Blob storage is not connected to this deployment.${hint} In Vercel open Storage → vandip-weds-hiral-blob → Settings and confirm Production is checked, then Redeploy.`,
     });
   }
 
@@ -105,6 +116,7 @@ export default async function handler(req, res) {
         access: 'private',
         contentType: slot.contentType,
         addRandomSuffix: false,
+        ...auth.options,
       });
 
       // Serve via /api/images?file=... so Private Blob images render cleanly for every guest
@@ -116,10 +128,11 @@ export default async function handler(req, res) {
         contentType: 'application/json',
         allowOverwrite: true,
         addRandomSuffix: false,
+        ...auth.options,
       });
 
       // AWAIT deletion of all previous blobs for this slot so zero old files accumulate
-      await deleteOldSlotBlobs(slotId, filename);
+      await deleteOldSlotBlobs(slotId, filename, auth.options);
 
       return res.status(200).json({ ok: true, url: proxyUrl, images: updated });
     } catch (err) {
@@ -140,10 +153,11 @@ export default async function handler(req, res) {
         contentType: 'application/json',
         allowOverwrite: true,
         addRandomSuffix: false,
+        ...auth.options,
       });
 
       // AWAIT deletion of all uploaded blobs for this slot immediately
-      await deleteOldSlotBlobs(slotId, null);
+      await deleteOldSlotBlobs(slotId, null, auth.options);
 
       return res.status(200).json({ ok: true, images: updated });
     } catch (err) {

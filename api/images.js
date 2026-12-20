@@ -3,11 +3,55 @@ import { get } from '@vercel/blob';
 const MANIFEST_PATH = 'wedding-config/images.json';
 const ALLOWED_IMAGE_PATH = /^wedding-images\/[a-z0-9-]+-\d+\.(jpg|png)$/i;
 
+/**
+ * Resolves Vercel Blob credentials for all supported Vercel setups:
+ * 1. Standard BLOB_READ_WRITE_TOKEN
+ * 2. Custom-prefixed *_READ_WRITE_TOKEN
+ * 3. Vercel OIDC with BLOB_STORE_ID (or prefixed *_STORE_ID starting with store_)
+ */
+export function getBlobAuth() {
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    return { ready: true, options: {}, mode: 'read-write-token' };
+  }
+  const prefixedTokenKey = Object.keys(process.env).find(
+    (k) => k.endsWith('_READ_WRITE_TOKEN') && process.env[k]
+  );
+  if (prefixedTokenKey) {
+    return {
+      ready: true,
+      options: { token: process.env[prefixedTokenKey] },
+      mode: 'prefixed-token',
+    };
+  }
+  if (process.env.BLOB_STORE_ID) {
+    return { ready: true, options: {}, mode: 'oidc' };
+  }
+  const prefixedStoreIdKey = Object.keys(process.env).find(
+    (k) =>
+      k.endsWith('_STORE_ID') &&
+      typeof process.env[k] === 'string' &&
+      process.env[k].startsWith('store_')
+  );
+  if (prefixedStoreIdKey) {
+    return {
+      ready: true,
+      options: { storeId: process.env[prefixedStoreIdKey] },
+      mode: 'prefixed-oidc',
+    };
+  }
+  return { ready: false, options: {}, mode: 'none' };
+}
+
 export async function readImageManifest() {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
+  const auth = getBlobAuth();
+  if (!auth.ready) {
     return {};
   }
-  const result = await get(MANIFEST_PATH, { access: 'private', useCache: false });
+  const result = await get(MANIFEST_PATH, {
+    access: 'private',
+    useCache: false,
+    ...auth.options,
+  });
   if (!result || result.statusCode !== 200 || !result.stream) {
     return {};
   }
@@ -31,11 +75,16 @@ export default async function handler(req, res) {
     if (!ALLOWED_IMAGE_PATH.test(rawFile)) {
       return res.status(400).json({ error: 'Invalid image path.' });
     }
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    const auth = getBlobAuth();
+    if (!auth.ready) {
       return res.status(404).end();
     }
     try {
-      const result = await get(rawFile, { access: 'private', useCache: true });
+      const result = await get(rawFile, {
+        access: 'private',
+        useCache: true,
+        ...auth.options,
+      });
       if (!result || result.statusCode !== 200 || !result.stream) {
         return res.status(404).end();
       }

@@ -280,7 +280,7 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
                 ) : (
                   <>
                     <Upload className="h-4 w-4" />
-                    <span>Save Live</span>
+                    <span>Save</span>
                   </>
                 )}
               </button>
