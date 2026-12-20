@@ -1,4 +1,6 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { RotateCcw } from 'lucide-react';
 import floralCorner from '../assets/floral-corner.png';
 import { WEDDING } from '../data/weddingData';
 
@@ -125,16 +127,18 @@ function GoldChandelier() {
   );
 }
 
-function VelvetCurtainSide({ side = 'left' }) {
+function VelvetCurtainSide({ side = 'left', isOpen }) {
   const isLeft = side === 'left';
   return (
     <motion.div
       aria-hidden="true"
-      initial={{ x: isLeft ? '26%' : '-26%', opacity: 0.94 }}
-      whileInView={{ x: '0%', opacity: 1 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-      className={`pointer-events-none absolute inset-y-0 z-10 w-[40%] ${
+      initial={false}
+      animate={{
+        x: isOpen ? '0%' : isLeft ? '66%' : '-66%',
+        scaleX: isOpen ? 1 : 1.18,
+      }}
+      transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
+      className={`pointer-events-none absolute inset-y-0 z-[25] w-[50%] ${
         isLeft ? 'left-0 origin-left' : 'right-0 origin-right'
       }`}
     >
@@ -144,8 +148,8 @@ function VelvetCurtainSide({ side = 'left' }) {
         preserveAspectRatio="none"
         className={`h-full w-full ${
           isLeft
-            ? 'drop-shadow-[10px_0_24px_rgba(8,0,3,0.6)]'
-            : '-scale-x-100 drop-shadow-[10px_0_24px_rgba(8,0,3,0.6)]'
+            ? 'drop-shadow-[10px_0_24px_rgba(8,0,3,0.65)]'
+            : '-scale-x-100 drop-shadow-[10px_0_24px_rgba(8,0,3,0.65)]'
         }`}
       >
         <defs>
@@ -211,6 +215,27 @@ function VelvetCurtainSide({ side = 'left' }) {
 }
 
 export default function ClosingWreath() {
+  const [curtainsOpen, setCurtainsOpen] = useState(false);
+  const [ripples, setRipples] = useState([]);
+
+  const spawnRipple = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const id = Date.now() + Math.random();
+    setRipples((prev) => [...prev.slice(-3), { id, x, y }]);
+    setTimeout(() => {
+      setRipples((prev) => prev.filter((r) => r.id !== id));
+    }, 900);
+  };
+
+  const handleCurtainTap = (e) => {
+    spawnRipple(e);
+    if (!curtainsOpen) {
+      setCurtainsOpen(true);
+    }
+  };
+
   return (
     /* Outer wrapper stays transparent so textured .paper-ivory shows right up to the curved gold arch with ZERO border or strip! */
     <div className="relative z-20 -mt-px w-full overflow-visible">
@@ -230,7 +255,6 @@ export default function ClosingWreath() {
             <stop offset="100%" stopColor="#9E7326" stopOpacity="0.45" />
           </linearGradient>
         </defs>
-        {/* Peak of Q(230,-56) from 56..56 is EXACTLY y=0 (zero dead strip above curve!) */}
         <path
           d="M0,56 Q230,-56 460,56"
           fill="none"
@@ -255,9 +279,28 @@ export default function ClosingWreath() {
       </svg>
 
       <section
-        className="relative flex min-h-[92svh] flex-col items-center overflow-hidden bg-[#2B0710] text-center text-[#FAF6F0]"
+        onClick={!curtainsOpen ? handleCurtainTap : spawnRipple}
+        className={`relative flex min-h-[92svh] flex-col items-center overflow-hidden bg-[#2B0710] text-center text-[#FAF6F0] ${
+          !curtainsOpen ? 'cursor-pointer' : ''
+        }`}
         style={{ clipPath: 'url(#velvetArchClip)' }}
       >
+        {/* Golden Touch Ripple Sparks wherever user taps */}
+        <AnimatePresence>
+          {ripples.map((r) => (
+            <motion.span
+              key={r.id}
+              aria-hidden="true"
+              initial={{ scale: 0, opacity: 0.9 }}
+              animate={{ scale: 3.8, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.85, ease: 'easeOut' }}
+              className="pointer-events-none absolute z-40 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#F5E2AA] bg-[#E8CC82]/20"
+              style={{ left: r.x, top: r.y }}
+            />
+          ))}
+        </AnimatePresence>
+
         {/* Warm Chandelier Candlelight Radial Glow */}
         <div
           aria-hidden="true"
@@ -268,9 +311,90 @@ export default function ClosingWreath() {
           }}
         />
 
-        {/* Animated Left & Right Sculpted Velvet Parda Curtains (part smoothly open as you scroll in!) */}
-        <VelvetCurtainSide side="left" />
-        <VelvetCurtainSide side="right" />
+        {/* Animated Closed → Open Velvet Parda Solid Backing (hides content completely until tapped!) */}
+        <motion.div
+          aria-hidden="true"
+          initial={false}
+          animate={{ opacity: curtainsOpen ? 0 : 1 }}
+          transition={{ duration: 0.75, delay: curtainsOpen ? 0.15 : 0.4 }}
+          className="pointer-events-none absolute inset-0 z-20"
+          style={{
+            background:
+              'linear-gradient(90deg, #1E0309 0%, #4A0E1C 25%, #65182B 49%, #23040B 50%, #65182B 51%, #4A0E1C 75%, #1E0309 100%)',
+          }}
+        />
+
+        {/* Animated Left & Right Sculpted Velvet Parda Curtains (tap to glide open!) */}
+        <VelvetCurtainSide side="left" isOpen={curtainsOpen} />
+        <VelvetCurtainSide side="right" isOpen={curtainsOpen} />
+
+        {/* Closed Parda Touch Prompt (center glowing antique-gold seal button) */}
+        <AnimatePresence>
+          {!curtainsOpen && (
+            <motion.div
+              key="parda-prompt"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.2 }}
+              transition={{ duration: 0.45 }}
+              className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6"
+            >
+              {/* Soft royal velvet center medallion */}
+              <motion.div
+                whileTap={{ scale: 0.92 }}
+                animate={{ scale: [1, 1.05, 1] }}
+                transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut' }}
+                className="wax-seal flex h-24 w-24 items-center justify-center rounded-full border border-[#FFF0BD]/70 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
+              >
+                <div className="wax-seal-inner flex h-[84%] w-[84%] items-center justify-center rounded-full border border-[#785212]/45">
+                  <span className="font-cinzel flex items-center justify-center gap-0.5 text-[1.05rem] leading-none font-semibold tracking-[0.06em] text-[#4A2D06]">
+                    <span>V</span>
+                    <span className="font-serif-editorial text-[0.95rem] italic font-normal">&amp;</span>
+                    <span>H</span>
+                  </span>
+                </div>
+              </motion.div>
+
+              <motion.div
+                animate={{ opacity: [0.78, 1, 0.78], y: [0, -3, 0] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                className="mt-5 flex items-center gap-2.5"
+              >
+                <span className="h-px w-7 bg-gradient-to-r from-transparent to-[#E8CC82]/85" />
+                <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
+                <span className="font-cinzel text-[10.5px] font-medium tracking-[0.32em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                  Tap to Open Curtains
+                </span>
+                <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
+                <span className="h-px w-7 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Subtle Replay / Close Curtains button once opened */}
+        <AnimatePresence>
+          {curtainsOpen && (
+            <motion.button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                spawnRipple(e);
+                setCurtainsOpen(false);
+              }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 0.85, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.85 }}
+              transition={{ delay: 0.9, duration: 0.4 }}
+              whileTap={{ scale: 0.9 }}
+              title="Close curtains"
+              aria-label="Close curtains"
+              className="absolute top-12 right-5 z-30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/45 bg-[#2B0710]/70 text-[#F5DF9F] backdrop-blur-sm transition hover:bg-[#4A0E1C]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </motion.button>
+          )}
+        </AnimatePresence>
 
         {/* Subtle Inner Antique Gold Palace Arch Outline (starts inside curtains, below arch cap) */}
         <div
@@ -287,29 +411,29 @@ export default function ClosingWreath() {
           src={floralCorner}
           alt=""
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 0.95, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 1.0 }}
+          animate={{ opacity: curtainsOpen ? 0.95 : 0, scale: curtainsOpen ? 1 : 0.9 }}
+          transition={{ duration: 0.9, delay: curtainsOpen ? 0.45 : 0 }}
           className="pointer-events-none absolute bottom-0 left-0 z-20 w-36 -scale-y-100 select-none sm:w-44"
         />
         <motion.img
           src={floralCorner}
           alt=""
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 0.95, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 1.0, delay: 0.1 }}
+          animate={{ opacity: curtainsOpen ? 0.95 : 0, scale: curtainsOpen ? 1 : 0.9 }}
+          transition={{ duration: 0.9, delay: curtainsOpen ? 0.52 : 0 }}
           className="pointer-events-none absolute right-0 bottom-0 z-20 w-36 -scale-x-100 -scale-y-100 select-none sm:w-44"
         />
 
-        {/* Content Inside the Illuminated Palace Arch */}
-        <div className="relative z-20 flex flex-1 flex-col items-center justify-between px-10 pt-4 pb-20">
+        {/* Content Inside the Illuminated Palace Arch (reveals cleanly as curtains part!) */}
+        <motion.div
+          animate={{ opacity: curtainsOpen ? 1 : 0, scale: curtainsOpen ? 1 : 0.96 }}
+          transition={{ duration: 0.9, delay: curtainsOpen ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-[15] flex flex-1 flex-col items-center justify-between px-10 pt-4 pb-20"
+        >
           {/* Hanging Gold Crystal Chandelier descending straight down from the peak diamond */}
           <GoldChandelier />
 
-          {/* Central Union Typography (Ref Video 1 inspiration, English-only & matching colors) */}
+          {/* Central Union Typography */}
           <div className="my-4 flex flex-col items-center">
             <div className="mb-4 flex items-center gap-2.5">
               <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#E8CC82]/75" />
@@ -318,19 +442,15 @@ export default function ClosingWreath() {
             </div>
 
             <motion.p
-              initial={{ opacity: 0, x: -34 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              animate={{ opacity: curtainsOpen ? 1 : 0, x: curtainsOpen ? 0 : -34 }}
+              transition={{ duration: 0.85, delay: curtainsOpen ? 0.5 : 0, ease: [0.22, 1, 0.36, 1] }}
               className="font-serif-editorial text-[1.2rem] tracking-wide italic text-[#F5E6C8] sm:text-[1.32rem]"
             >
               Join us for the union
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, x: 34 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              animate={{ opacity: curtainsOpen ? 1 : 0, x: curtainsOpen ? 0 : 34 }}
+              transition={{ duration: 0.85, delay: curtainsOpen ? 0.62 : 0, ease: [0.22, 1, 0.36, 1] }}
               className="font-serif-editorial mt-0.5 text-[1.2rem] tracking-wide italic text-[#F5E6C8] sm:text-[1.32rem]"
             >
               of two souls
@@ -339,28 +459,22 @@ export default function ClosingWreath() {
             {/* Couple Names in Luminous Antique Gold Script */}
             <div className="mt-5 flex flex-col items-center">
               <motion.p
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                animate={{ opacity: curtainsOpen ? 1 : 0, x: curtainsOpen ? 0 : -40 }}
+                transition={{ duration: 0.9, delay: curtainsOpen ? 0.72 : 0, ease: [0.22, 1, 0.36, 1] }}
                 className="font-script text-gold-gradient text-[2.95rem] leading-[1.35] sm:text-[3.3rem]"
               >
                 {WEDDING.groom}
               </motion.p>
               <motion.span
-                initial={{ opacity: 0, scale: 0.6 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, delay: 0.32 }}
+                animate={{ opacity: curtainsOpen ? 1 : 0, scale: curtainsOpen ? 1 : 0.6 }}
+                transition={{ duration: 0.7, delay: curtainsOpen ? 0.82 : 0 }}
                 className="font-serif-editorial -my-2 text-2xl italic text-[#E8CC82]/90"
               >
                 &amp;
               </motion.span>
               <motion.p
-                initial={{ opacity: 0, x: 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                animate={{ opacity: curtainsOpen ? 1 : 0, x: curtainsOpen ? 0 : 40 }}
+                transition={{ duration: 0.9, delay: curtainsOpen ? 0.9 : 0, ease: [0.22, 1, 0.36, 1] }}
                 className="font-script text-gold-gradient text-[2.95rem] leading-[1.35] sm:text-[3.3rem]"
               >
                 {WEDDING.bride}
@@ -368,10 +482,8 @@ export default function ClosingWreath() {
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: 0.52 }}
+              animate={{ opacity: curtainsOpen ? 1 : 0, y: curtainsOpen ? 0 : 12 }}
+              transition={{ duration: 0.75, delay: curtainsOpen ? 1.02 : 0 }}
               className="font-cinzel mt-4 text-[10.5px] tracking-[0.32em] uppercase text-[#E8CC82]"
             >
               01 &middot; February &middot; 2027
@@ -380,10 +492,8 @@ export default function ClosingWreath() {
 
           {/* Closing Blessing & Hashtag */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            animate={{ opacity: curtainsOpen ? 1 : 0, y: curtainsOpen ? 0 : 14 }}
+            transition={{ duration: 0.8, delay: curtainsOpen ? 0.9 : 0 }}
             className="max-w-[270px]"
           >
             <p className="font-serif-editorial text-[0.98rem] leading-relaxed italic text-[#F5E6C8]/85">
@@ -393,7 +503,7 @@ export default function ClosingWreath() {
               {WEDDING.hashtag}
             </p>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );
