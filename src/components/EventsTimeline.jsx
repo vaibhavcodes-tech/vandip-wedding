@@ -35,22 +35,23 @@ export default function EventsTimeline() {
   return (
     <section
       id="functions"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F6EEE3]/75 to-[#FAF6F0] px-6 py-16 text-center"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F6EEE3]/75 to-[#FAF6F0] px-6 pt-4 pb-16 text-center"
     >
-      {/* Burgundy & Gold Botanical Floral Crown Divider (Ref 2 inspired) */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.85 }}
-        className="mx-auto max-w-[300px]"
+      {/* Burgundy & Gold Botanical Floral Crown Divider rotated 180° upward */}
+      <div
+        className="mx-auto mb-2 max-w-[300px]"
+        style={{ transform: 'rotate(180deg)' }}
       >
-        <img
+        <motion.img
           src={floralCrown}
           alt="Floral botanical ornament"
-          className="mx-auto w-full object-contain drop-shadow-[0_4px_12px_rgba(74,14,28,0.08)] select-none"
+          initial={{ opacity: 0, y: 12, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto block w-full object-contain drop-shadow-[0_4px_12px_rgba(74,14,28,0.08)] select-none"
         />
-      </motion.div>
+      </div>
 
       <div className="mt-2">
         <motion.p

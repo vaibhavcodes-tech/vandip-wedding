@@ -37,7 +37,7 @@ export default function CoupleGallery() {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F8F1E7]/80 to-[#FAF6F0] py-16 text-center"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F8F1E7]/80 to-[#FAF6F0] pt-16 pb-4 text-center"
     >
       <FloralCorners positions={['top-left', 'top-right']} size="w-28 sm:w-32" opacity={0.82} />
       <div className="px-6">
