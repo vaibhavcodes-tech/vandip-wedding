@@ -381,63 +381,6 @@ export default function ClosingWreath() {
           )}
         </AnimatePresence>
 
-        {/* Animated Left & Right Sculpted Velvet Parda Curtains (tap to glide open!) */}
-        <VelvetCurtainSide side="left" isOpen={curtainsOpen} />
-        <VelvetCurtainSide side="right" isOpen={curtainsOpen} />
-
-        {/* Closed Parda Blinking Gold V & H Seal ONLY (no text prompt) */}
-        <AnimatePresence>
-          {!curtainsOpen && (
-            <motion.div
-              key="parda-prompt"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.2 }}
-              transition={{ duration: 0.45 }}
-              className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
-            >
-              <motion.div
-                whileTap={{ scale: 0.92 }}
-                className="wax-seal animate-seal-breathe flex h-24 w-24 items-center justify-center rounded-full border border-[#FFF0BD]/75"
-              >
-                <div className="wax-seal-inner flex h-[84%] w-[84%] items-center justify-center rounded-full border border-[#785212]/45">
-                  <span className="font-cinzel flex items-center justify-center gap-0.5 text-[1.1rem] leading-none font-semibold tracking-[0.06em] text-[#4A2D06] drop-shadow-[0_1px_0_rgba(255,244,204,0.65)]">
-                    <span>V</span>
-                    <span className="font-serif-editorial text-[1rem] italic font-normal opacity-90">
-                      &amp;
-                    </span>
-                    <span>H</span>
-                  </span>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Subtle Replay / Close Curtains button once opened */}
-        <AnimatePresence>
-          {curtainsOpen && (
-            <motion.button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                spawnRipple(e);
-                setCurtainsOpen(false);
-              }}
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 0.85, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
-              transition={{ delay: 0.9, duration: 0.4 }}
-              whileTap={{ scale: 0.9 }}
-              title="Close curtains"
-              aria-label="Close curtains"
-              className="absolute top-12 right-5 z-30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/45 bg-[#2B0710]/70 text-[#F5DF9F] backdrop-blur-sm transition hover:bg-[#4A0E1C]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </motion.button>
-          )}
-        </AnimatePresence>
-
         {/* Subtle Inner Antique Gold Palace Arch Outline (starts inside curtains, below arch cap) */}
         <div
           aria-hidden="true"
