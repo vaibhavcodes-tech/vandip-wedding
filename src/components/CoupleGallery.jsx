@@ -7,10 +7,10 @@ import FloralCorners from './FloralCorners';
 export default function CoupleGallery() {
   const { images } = useWeddingImages();
   const PHOTOS = [
-    { src: images['gallery-1'], caption: 'Forever Begins Here', alt: 'Couple walking together in a heritage courtyard' },
-    { src: images['gallery-2'], caption: 'Golden Evenings', alt: 'Couple smiling under warm fairy lights' },
-    { src: images['gallery-3'], caption: 'Dandiya Nights', alt: 'Couple celebrating Dandiya Raas together' },
-    { src: images['hero-arch'], caption: 'Two Hearts, One Promise', alt: 'Couple royal wedding portrait' },
+    { id: 'gallery-1', src: images['gallery-1'], alt: 'Couple portrait 1' },
+    { id: 'gallery-2', src: images['gallery-2'], alt: 'Couple portrait 2' },
+    { id: 'gallery-3', src: images['gallery-3'], alt: 'Couple portrait 3' },
+    { id: 'hero-arch', src: images['hero-arch'], alt: 'Couple royal wedding portrait' },
   ];
   const [activeIndex, setActiveIndex] = useState(null);
 
@@ -65,7 +65,7 @@ export default function CoupleGallery() {
       >
         {PHOTOS.map((photo, idx) => (
           <motion.button
-            key={photo.caption}
+            key={photo.id}
             type="button"
             onClick={() => openLightbox(idx)}
             initial={{ opacity: 0, y: 18 }}
@@ -81,15 +81,6 @@ export default function CoupleGallery() {
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
-              {/* Soft subtle vintage vignette overlay along bottom so centered text pops cleanly */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%]"
-                style={{
-                  background:
-                    'linear-gradient(to top, rgba(30, 5, 11, 0.88) 0%, rgba(56, 12, 22, 0.54) 42%, rgba(74, 14, 28, 0.12) 76%, transparent 100%)',
-                }}
-              />
               {/* Subtle blinking warm gold pulse indicator suggesting tap-to-open */}
               <motion.span
                 aria-hidden="true"
@@ -97,16 +88,6 @@ export default function CoupleGallery() {
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.35 }}
                 className="pointer-events-none absolute top-4 right-4 h-2 w-2 rounded-full bg-[#F7E09E] shadow-[0_0_10px_rgba(245,223,159,0.95)]"
               />
-              <motion.div
-                animate={{ opacity: [0.82, 1, 0.82] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.3 }}
-                className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center justify-end px-4 pb-4 text-center"
-              >
-                <span className="mb-1.5 h-px w-8 bg-gradient-to-r from-transparent via-[#E8CC82]/85 to-transparent" />
-                <span className="font-serif-editorial text-[1.1rem] tracking-wide italic text-[#FFF4DC] drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
-                  {photo.caption}
-                </span>
-              </motion.div>
             </div>
           </motion.button>
         ))}
@@ -186,22 +167,6 @@ export default function CoupleGallery() {
                     }}
                     className="h-full w-full cursor-grab object-cover object-top active:cursor-grabbing select-none"
                   />
-
-                  {/* Soft vintage bottom gradient inside photo holding caption */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%]"
-                    style={{
-                      background:
-                        'linear-gradient(to top, rgba(24, 3, 8, 0.9) 0%, rgba(46, 8, 17, 0.45) 55%, transparent 100%)',
-                    }}
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-4 text-center">
-                    <span className="mb-1.5 h-px w-8 bg-gradient-to-r from-transparent via-[#E8CC82]/85 to-transparent" />
-                    <p className="font-serif-editorial text-[1.2rem] tracking-wide italic text-[#FFF4DC] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-                      {PHOTOS[activeIndex].caption}
-                    </p>
-                  </div>
                 </div>
               </div>
 
@@ -211,7 +176,7 @@ export default function CoupleGallery() {
                   const isActive = idx === activeIndex;
                   return (
                     <button
-                      key={p.caption}
+                      key={p.id}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`View photo ${idx + 1}`}

@@ -50,7 +50,7 @@ const SECTIONS = [
       },
       {
         id: 'gallery-1',
-        label: 'Gallery Photo 1 — Forever Begins Here',
+        label: 'Gallery Photo 1',
         ratio: '3:4 or 4:5',
         mimeType: 'image/jpeg',
         maxDimension: 1200,
@@ -58,7 +58,7 @@ const SECTIONS = [
       },
       {
         id: 'gallery-2',
-        label: 'Gallery Photo 2 — Golden Evenings',
+        label: 'Gallery Photo 2',
         ratio: '3:4 or 4:5',
         mimeType: 'image/jpeg',
         maxDimension: 1200,
@@ -66,7 +66,7 @@ const SECTIONS = [
       },
       {
         id: 'gallery-3',
-        label: 'Gallery Photo 3 — Dandiya Nights',
+        label: 'Gallery Photo 3',
         ratio: '3:4 or 4:5',
         mimeType: 'image/jpeg',
         maxDimension: 1200,
