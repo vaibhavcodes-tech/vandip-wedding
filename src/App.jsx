@@ -10,8 +10,13 @@ import CoupleGallery from './components/CoupleGallery';
 import EventsTimeline from './components/EventsTimeline';
 import VenuesSection from './components/VenuesSection';
 import ClosingWreath from './components/ClosingWreath';
+import AdminPanel from './components/AdminPanel';
 
 export default function App() {
+  const isAdminRoute =
+    typeof window !== 'undefined' &&
+    /^\/admin(\/|$)/.test(window.location.pathname);
+
   const [opened, setOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicAvailable, setMusicAvailable] = useState(false);
@@ -19,6 +24,7 @@ export default function App() {
 
   // Check silently if optional drop-in background music exists at /music/wedding.mp3
   useEffect(() => {
+    if (isAdminRoute) return;
     const audio = new Audio('/music/wedding.mp3');
     audio.loop = true;
     audio.volume = 0.35;
@@ -44,18 +50,18 @@ export default function App() {
 
   // Lock scroll cleanly while envelope is sealed, and fully release both html & body on open (fixes Android Chrome scroll lock)
   useEffect(() => {
-    if (!opened) {
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (isAdminRoute || opened) {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
+    } else {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
     }
     return () => {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
-  }, [opened]);
+  }, [opened, isAdminRoute]);
 
   const handleOpen = () => {
     setOpened(true);
@@ -79,6 +85,11 @@ export default function App() {
         .catch(() => setMusicPlaying(false));
     }
   };
+
+  // Dedicated authenticated /admin image manager (no envelope gate or floating petals)
+  if (isAdminRoute) {
+    return <AdminPanel />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
