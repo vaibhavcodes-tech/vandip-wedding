@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, Phone } from 'lucide-react';
+import floralCrown from '../assets/floral-crown.png';
 import FloralCorners from './FloralCorners';
 import { WEDDING } from '../data/weddingData';
 
@@ -9,8 +10,25 @@ export default function VenuesSection() {
       id="venues"
       className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F7EFE4] to-[#FAF6F0] px-6 pt-16 pb-14 text-center"
     >
-      <FloralCorners positions={['top-left']} size="w-28 sm:w-32" opacity={0.78} />
-      <div>
+      {/* Both left & right mirrored floral corner sprays (properly angled via fixed FloralCorners) */}
+      <FloralCorners positions={['top-left', 'top-right']} size="w-28 sm:w-32" opacity={0.8} />
+
+      {/* Big centered botanical floral crown matching Functions header */}
+      <motion.div
+        initial={{ opacity: 0, y: 16, scale: 0.94 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mx-auto mb-2 max-w-[300px]"
+      >
+        <img
+          src={floralCrown}
+          alt="Floral botanical ornament"
+          className="mx-auto w-full object-contain drop-shadow-[0_4px_12px_rgba(74,14,28,0.08)] select-none"
+        />
+      </motion.div>
+
+      <div className="relative z-10">
         <motion.p
           initial={{ opacity: 0, x: -38 }}
           whileInView={{ opacity: 1, x: 0 }}
