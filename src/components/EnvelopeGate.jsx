@@ -5,83 +5,6 @@ import templeArch from '../assets/temple-arch.jpg';
 import WaxSealCrest from './WaxSealCrest';
 import { WEDDING } from '../data/weddingData';
 
-function GoldCornerFiligree({ className = '' }) {
-  return (
-    <svg
-      viewBox="0 0 80 80"
-      className={`pointer-events-none h-16 w-16 sm:h-[72px] sm:w-[72px] ${className}`}
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="filigreeGold" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#FFF0B8" />
-          <stop offset="48%" stopColor="#DFB657" />
-          <stop offset="100%" stopColor="#A67A27" />
-        </linearGradient>
-      </defs>
-      {/* L-frame outer & inner corner elbows */}
-      <path d="M4,78 L4,14 Q4,4 14,4 L78,4" stroke="url(#filigreeGold)" strokeWidth="1.2" opacity="0.88" />
-      <path d="M9,74 L9,18 Q9,9 18,9 L74,9" stroke="url(#filigreeGold)" strokeWidth="0.7" opacity="0.6" />
-      {/* Intricate Rajasthani/Victorian corner scroll medallion */}
-      <path
-        d="M12,12 C24,12 30,22 22,28 C16,32 12,24 18,20 C26,14 40,14 52,9"
-        stroke="url(#filigreeGold)"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <path
-        d="M12,12 C12,24 22,30 28,22 C32,16 24,12 20,18 C14,26 14,40 9,52"
-        stroke="url(#filigreeGold)"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      {/* Diagonal lotus finial pointing inward */}
-      <path
-        d="M13,13 Q26,18 32,32 Q18,26 13,13 Z"
-        fill="#E8CC82"
-        fillOpacity="0.24"
-        stroke="url(#filigreeGold)"
-        strokeWidth="0.9"
-      />
-      {/* Tiny corner diamond & pearl accents */}
-      <polygon points="4,4 7,7 4,10 1,7" fill="#FFF0B8" />
-      <circle cx="34" cy="34" r="1.6" fill="#F5DF9F" />
-      <circle cx="58" cy="9" r="1.3" fill="#E8CC82" opacity="0.85" />
-      <circle cx="9" cy="58" r="1.3" fill="#E8CC82" opacity="0.85" />
-    </svg>
-  );
-}
-
-function SideMidFlourish({ isRight = false }) {
-  return (
-    <svg
-      viewBox="0 0 36 160"
-      className={`pointer-events-none absolute top-1/2 z-[4] h-36 w-8 -translate-y-1/2 sm:h-40 sm:w-9 ${
-        isRight ? 'right-1 -scale-x-100' : 'left-1'
-      }`}
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="midGold" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#E8CC82" stopOpacity="0.25" />
-          <stop offset="50%" stopColor="#FFF0B8" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#E8CC82" stopOpacity="0.25" />
-        </linearGradient>
-      </defs>
-      {/* Delicate vertical scrollwork flanking the wax seal */}
-      <path d="M8,6 C20,34 20,58 10,80 C20,102 20,126 8,154" stroke="url(#midGold)" strokeWidth="1" />
-      <path d="M12,48 C28,58 30,72 18,80 C30,88 28,102 12,112" stroke="url(#midGold)" strokeWidth="0.95" />
-      <polygon points="18,74 24,80 18,86 12,80" fill="#E8CC82" fillOpacity="0.32" stroke="#FFF0B8" strokeWidth="0.9" />
-      <circle cx="10" cy="36" r="1.4" fill="#F5DF9F" />
-      <circle cx="10" cy="124" r="1.4" fill="#F5DF9F" />
-    </svg>
-  );
-}
-
 export default function EnvelopeGate({ isOpen, onOpen }) {
   const [stage, setStage] = useState('sealed'); // sealed -> opening -> done
 
@@ -146,12 +69,6 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               }}
             >
               <div className="absolute inset-0 bg-gradient-to-r from-[#26050D]/45 via-transparent to-[#26050D]/30" />
-              {/* Antique-gold double hairline vertical border + corner filigree (moves open with left flap) */}
-              <div className="pointer-events-none absolute top-3 bottom-3 left-2.5 right-0 border-y border-l border-[#E8CC82]/55" />
-              <div className="pointer-events-none absolute top-[18px] bottom-[18px] left-[16px] right-0 border-y border-l border-[#E8CC82]/28" />
-              <GoldCornerFiligree className="absolute top-2 left-2" />
-              <GoldCornerFiligree className="absolute bottom-2 left-2 -scale-y-100" />
-              <SideMidFlourish />
               <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-[#E8CC82]/20 via-[#E8CC82]/65 to-[#E8CC82]/20" />
             </motion.div>
 
@@ -169,12 +86,6 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               }}
             >
               <div className="absolute inset-0 bg-gradient-to-l from-[#26050D]/45 via-transparent to-[#26050D]/30" />
-              {/* Antique-gold double hairline vertical border + corner filigree (moves open with right flap) */}
-              <div className="pointer-events-none absolute top-3 bottom-3 right-2.5 left-0 border-y border-r border-[#E8CC82]/55" />
-              <div className="pointer-events-none absolute top-[18px] bottom-[18px] right-[16px] left-0 border-y border-r border-[#E8CC82]/28" />
-              <GoldCornerFiligree className="absolute top-2 right-2 -scale-x-100" />
-              <GoldCornerFiligree className="absolute right-2 bottom-2 -scale-x-100 -scale-y-100" />
-              <SideMidFlourish isRight />
               <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-[#E8CC82]/20 via-[#E8CC82]/65 to-[#E8CC82]/20" />
             </motion.div>
 
