@@ -47,15 +47,6 @@ export default function CoupleGallery() {
         >
           Our Gallery
         </motion.p>
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.16 }}
-          className="mt-1 text-[11px] tracking-wider text-[#6E5255]"
-        >
-          Swipe to view &bull; Tap to enlarge
-        </motion.p>
       </div>
 
       {/* Mobile-First Snap-Scroll Swipe Carousel */}

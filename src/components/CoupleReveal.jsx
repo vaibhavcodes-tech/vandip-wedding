@@ -193,15 +193,6 @@ export default function CoupleReveal() {
         >
           2027
         </motion.p>
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, delay: 0.32 }}
-          className="mt-1.5 text-[11px] tracking-wider text-[#6E5255]"
-        >
-          {WEDDING.tithiNote}
-        </motion.p>
       </div>
     </section>
   );

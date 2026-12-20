@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
 import templeArch from '../assets/temple-arch.jpg';
 import ganpatiImg from '../assets/ganpati.png';
 import floralCorner from '../assets/floral-corner.png';
@@ -127,7 +126,7 @@ export default function GanpatiHero() {
       />
 
       {/* MATHEMATICALLY MEASURED SAFE ARCH INTERIOR (x: 20%..80%, y: 27%..82%) — zero overlap with arch, vine, pillars, or swans */}
-      <div className="absolute top-[27%] right-[20%] bottom-[19%] left-[20%] z-10 flex flex-col items-center justify-between">
+      <div className="absolute top-[28%] right-[20%] bottom-[21%] left-[20%] z-10 flex flex-col items-center justify-center gap-4">
         {/* Sacred Invocation — cleanly inside the wide pure-cream opening below both arch & right vine */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -199,24 +198,6 @@ export default function GanpatiHero() {
             {WEDDING.invocations.graceLine}
           </motion.p>
         </div>
-
-        {/* Gentle Scroll Indicator strictly above the white swan pond */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.15, duration: 0.7 }}
-          className="flex flex-col items-center gap-0.5"
-        >
-          <span className="font-cinzel rounded-full bg-[#FAF6F0]/75 px-3 py-0.5 text-[clamp(7.5px,2vw,9px)] font-semibold tracking-[0.24em] uppercase text-[#6D4B12]">
-            Scroll to Explore
-          </span>
-          <motion.div
-            animate={{ y: [0, 3.5, 0] }}
-            transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <ChevronDown className="h-3.5 w-3.5 text-[#7A5416]" />
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );
