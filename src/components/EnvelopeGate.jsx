@@ -146,7 +146,7 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 className="pointer-events-none absolute -top-4 left-1/2 h-56 w-72 -translate-x-1/2"
                 style={{
                   background:
-                    'radial-gradient(ellipse at 50% 42%, rgba(28, 4, 10, 0.65) 0%, rgba(28, 4, 10, 0) 70%)',
+                    'radial-gradient(ellipse at 50% 42%, rgba(22, 2, 8, 0.8) 0%, rgba(22, 2, 8, 0) 72%)',
                 }}
               />
 
