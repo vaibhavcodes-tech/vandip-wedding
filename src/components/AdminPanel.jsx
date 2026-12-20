@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
-  ChevronDown,
   Eye,
   EyeOff,
   ImagePlus,
@@ -14,13 +13,6 @@ import {
   AlertCircle,
   X,
 } from 'lucide-react';
-import {
-  GITHUB_REPO_OWNER,
-  GITHUB_REPO_NAME,
-  verifyGitHubToken,
-  uploadImageToGitHub,
-  fetchLiveImageUrl,
-} from '../utils/githubApi';
 import { formatBytes, optimizeImageFile } from '../utils/imageOptimize';
 
 // Current bundled site images (instant default previews)
@@ -34,7 +26,7 @@ import ganpatiImg from '../assets/ganpati.png';
 import floralCrownImg from '../assets/floral-crown.png';
 import floralCornerImg from '../assets/floral-corner.png';
 
-const SESSION_KEY = 'vh_admin_gh_token';
+const SESSION_KEY = 'vh_admin_password';
 
 const SECTIONS = [
   {
@@ -47,7 +39,7 @@ const SECTIONS = [
         ratio: '3:4 Vertical Portrait',
         mimeType: 'image/jpeg',
         maxDimension: 1200,
-        quality: 0.88,
+        quality: 0.86,
         currentSrc: heroArchImg,
       },
       {
@@ -57,7 +49,7 @@ const SECTIONS = [
         ratio: '3:4 or 4:5 Vertical',
         mimeType: 'image/jpeg',
         maxDimension: 1200,
-        quality: 0.88,
+        quality: 0.86,
         currentSrc: gallery1Img,
       },
       {
@@ -67,7 +59,7 @@ const SECTIONS = [
         ratio: '3:4 or 4:5 Vertical',
         mimeType: 'image/jpeg',
         maxDimension: 1200,
-        quality: 0.88,
+        quality: 0.86,
         currentSrc: gallery2Img,
       },
       {
@@ -77,7 +69,7 @@ const SECTIONS = [
         ratio: '3:4 or 4:5 Vertical',
         mimeType: 'image/jpeg',
         maxDimension: 1200,
-        quality: 0.88,
+        quality: 0.86,
         currentSrc: gallery3Img,
       },
     ],
@@ -91,8 +83,8 @@ const SECTIONS = [
         repoPath: 'src/assets/envelope-bg.jpg',
         ratio: '3:4 Vertical Texture',
         mimeType: 'image/jpeg',
-        maxDimension: 1400,
-        quality: 0.86,
+        maxDimension: 1280,
+        quality: 0.84,
         currentSrc: envelopeBgImg,
       },
       {
@@ -101,8 +93,8 @@ const SECTIONS = [
         repoPath: 'src/assets/temple-arch.jpg',
         ratio: '9:16 Vertical',
         mimeType: 'image/jpeg',
-        maxDimension: 1440,
-        quality: 0.88,
+        maxDimension: 1400,
+        quality: 0.85,
         currentSrc: templeArchImg,
       },
     ],
@@ -116,7 +108,7 @@ const SECTIONS = [
         repoPath: 'src/assets/ganpati.png',
         ratio: 'Transparent PNG',
         mimeType: 'image/png',
-        maxDimension: 960,
+        maxDimension: 820,
         transparent: true,
         currentSrc: ganpatiImg,
       },
@@ -126,7 +118,7 @@ const SECTIONS = [
         repoPath: 'src/assets/floral-crown.png',
         ratio: 'Transparent PNG',
         mimeType: 'image/png',
-        maxDimension: 1100,
+        maxDimension: 960,
         transparent: true,
         currentSrc: floralCrownImg,
       },
@@ -136,7 +128,7 @@ const SECTIONS = [
         repoPath: 'src/assets/floral-corner.png',
         ratio: 'Transparent PNG',
         mimeType: 'image/png',
-        maxDimension: 960,
+        maxDimension: 800,
         transparent: true,
         currentSrc: floralCornerImg,
       },
@@ -152,8 +144,29 @@ const CHECKER_STYLE = {
   backgroundColor: '#f8f4ed',
 };
 
-function ImageSlotCard({ item, token, liveOverride, onPublished }) {
-  const [pending, setPending] = useState(null); // { dataUrl, base64Content, width, height, originalBytes, optimizedBytes }
+async function callAdminApi(payload) {
+  const res = await fetch('/api/admin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  let data = {};
+  try {
+    data = await res.json();
+  } catch {
+    // non-JSON response (e.g. local Vite dev without serverless runtime)
+    if (res.status === 404) {
+      throw new Error('Admin upload API works on your live Vercel link (not local Vite dev).');
+    }
+  }
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed (${res.status}).`);
+  }
+  return data;
+}
+
+function ImageSlotCard({ item, password, liveOverride, onPublished }) {
+  const [pending, setPending] = useState(null);
   const [status, setStatus] = useState('idle'); // idle | optimizing | uploading | success | error
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -168,7 +181,7 @@ function ImageSlotCard({ item, token, liveOverride, onPublished }) {
       const optimized = await optimizeImageFile(file, {
         mimeType: item.mimeType,
         maxDimension: item.maxDimension,
-        quality: item.quality || 0.88,
+        quality: item.quality || 0.86,
       });
       setPending(optimized);
       setStatus('idle');
@@ -183,8 +196,9 @@ function ImageSlotCard({ item, token, liveOverride, onPublished }) {
     setErrorMsg('');
     setStatus('uploading');
     try {
-      await uploadImageToGitHub({
-        token,
+      await callAdminApi({
+        action: 'upload',
+        password,
         repoPath: item.repoPath,
         base64Content: pending.base64Content,
         label: item.label,
@@ -231,7 +245,6 @@ function ImageSlotCard({ item, token, liveOverride, onPublished }) {
           <h3 className="font-serif-editorial text-[1.18rem] leading-snug font-semibold text-[#4A0E1C]">
             {item.label}
           </h3>
-          <p className="mt-0.5 truncate font-mono text-[10.5px] text-[#7D6164]">{item.repoPath}</p>
 
           {pending && (
             <p className="mt-2 rounded-lg border border-[#C49A45]/30 bg-[#F2E9DC] px-2.5 py-1.5 text-[11px] text-[#4A0E1C]">
@@ -244,7 +257,7 @@ function ImageSlotCard({ item, token, liveOverride, onPublished }) {
           {status === 'success' && (
             <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-emerald-700/25 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-medium text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-              <span>Published! Live site updates in ~30&ndash;45s.</span>
+              <span>Saved! Live invite updates in ~30&ndash;45s.</span>
             </div>
           )}
 
@@ -262,12 +275,12 @@ function ImageSlotCard({ item, token, liveOverride, onPublished }) {
               {status === 'optimizing' ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E8CC82]" />
-                  <span>Optimizing...</span>
+                  <span>Preparing...</span>
                 </>
               ) : (
                 <>
                   <ImagePlus className="h-3.5 w-3.5 text-[#E8CC82]" />
-                  <span>Replace Image</span>
+                  <span>Change Image</span>
                 </>
               )}
               <input
@@ -288,12 +301,12 @@ function ImageSlotCard({ item, token, liveOverride, onPublished }) {
                 {status === 'uploading' ? (
                   <>
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    <span>Publishing...</span>
+                    <span>Saving...</span>
                   </>
                 ) : (
                   <>
                     <Upload className="h-3.5 w-3.5" />
-                    <span>Publish Live</span>
+                    <span>Save &amp; Publish</span>
                   </>
                 )}
               </button>
@@ -319,24 +332,23 @@ function ImageSlotCard({ item, token, liveOverride, onPublished }) {
 }
 
 export default function AdminPanel() {
-  const [token, setToken] = useState('');
-  const [inputToken, setInputToken] = useState('');
-  const [showToken, setShowToken] = useState(false);
-  const [authUser, setAuthUser] = useState(null);
+  const [password, setPassword] = useState('');
+  const [inputPassword, setInputPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
-  const [guideOpen, setGuideOpen] = useState(false);
   const [liveOverrides, setLiveOverrides] = useState({});
 
-  // Restore session token if already unlocked in this tab
+  // Auto-restore password during same tab session
   useEffect(() => {
     const saved = sessionStorage.getItem(SESSION_KEY);
     if (!saved) return;
     setAuthLoading(true);
-    verifyGitHubToken(saved)
-      .then((info) => {
-        setToken(saved);
-        setAuthUser(info);
+    callAdminApi({ action: 'verify', password: saved })
+      .then(() => {
+        setPassword(saved);
+        setAuthenticated(true);
       })
       .catch(() => {
         sessionStorage.removeItem(SESSION_KEY);
@@ -344,16 +356,21 @@ export default function AdminPanel() {
       .finally(() => setAuthLoading(false));
   }, []);
 
-  // Refresh latest committed images from GitHub once signed in (useful right after publishing!)
+  // Load latest live images after login (reflects recent saves even while rebuilding)
   useEffect(() => {
-    if (!token) return;
+    if (!authenticated || !password) return;
     let cancelled = false;
     const allItems = SECTIONS.flatMap((s) => s.items);
     Promise.all(
       allItems.map(async (item) => {
         try {
-          const url = await fetchLiveImageUrl(token, item.repoPath, item.mimeType);
-          return [item.id, url];
+          const data = await callAdminApi({
+            action: 'preview',
+            password,
+            repoPath: item.repoPath,
+            mimeType: item.mimeType,
+          });
+          return [item.id, data.dataUrl || null];
         } catch {
           return [item.id, null];
         }
@@ -369,21 +386,20 @@ export default function AdminPanel() {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [authenticated, password]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setAuthError('');
     setAuthLoading(true);
     try {
-      const info = await verifyGitHubToken(inputToken);
-      const clean = inputToken.trim();
-      sessionStorage.setItem(SESSION_KEY, clean);
-      setToken(clean);
-      setAuthUser(info);
-      setInputToken('');
+      await callAdminApi({ action: 'verify', password: inputPassword });
+      sessionStorage.setItem(SESSION_KEY, inputPassword);
+      setPassword(inputPassword);
+      setAuthenticated(true);
+      setInputPassword('');
     } catch (err) {
-      setAuthError(err.message || 'Authentication failed.');
+      setAuthError(err.message || 'Incorrect password.');
     } finally {
       setAuthLoading(false);
     }
@@ -391,8 +407,8 @@ export default function AdminPanel() {
 
   const handleLogout = () => {
     sessionStorage.removeItem(SESSION_KEY);
-    setToken('');
-    setAuthUser(null);
+    setPassword('');
+    setAuthenticated(false);
     setLiveOverrides({});
   };
 
@@ -407,10 +423,10 @@ export default function AdminPanel() {
         <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8CC82]/35 bg-[#3A0A16]/90 px-5 py-4 text-[#FAF6F0] shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
           <div>
             <p className="font-cinzel text-[10px] font-semibold tracking-[0.34em] uppercase text-[#E8CC82]">
-              Vandip &amp; Hiral &bull; Image Manager
+              Vandip &amp; Hiral &bull; Wedding Invite
             </p>
             <h1 className="font-serif-editorial mt-0.5 text-2xl font-semibold text-[#FFF6E5]">
-              Admin Panel
+              Manage Photos
             </h1>
           </div>
 
@@ -423,63 +439,59 @@ export default function AdminPanel() {
               <span>View Invite</span>
             </a>
 
-            {authUser && (
+            {authenticated && (
               <button
                 type="button"
                 onClick={handleLogout}
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E8CC82]/35 bg-[#26050D] px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#FAF6F0]/90 transition hover:bg-[#4A0E1C]"
               >
                 <LogOut className="h-3.5 w-3.5 text-[#E8CC82]" />
-                <span>Sign Out</span>
+                <span>Log Out</span>
               </button>
             )}
           </div>
         </header>
 
-        {/* LOGIN GATE */}
-        {!authUser ? (
-          <div className="mx-auto max-w-md rounded-3xl border border-[#E8CC82]/45 bg-[#FAF6F0] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
+        {/* SIMPLE PASSWORD LOGIN */}
+        {!authenticated ? (
+          <div className="mx-auto max-w-sm rounded-3xl border border-[#E8CC82]/45 bg-[#FAF6F0] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C49A45]/50 bg-[#4A0E1C] text-[#F5DF9F]">
               <Lock className="h-6 w-6" />
             </div>
 
             <h2 className="font-serif-editorial mt-4 text-center text-2xl font-semibold text-[#4A0E1C]">
-              Owner Authentication
+              Welcome
             </h2>
-            <p className="mt-1.5 text-center text-[12.5px] leading-relaxed text-[#6E5255]">
-              Sign in with your GitHub Fine-Grained Token scoped to{' '}
-              <strong className="text-[#4A0E1C]">
-                {GITHUB_REPO_OWNER}/{GITHUB_REPO_NAME}
-              </strong>
-              . Your token stays only in this browser tab and is never saved in code.
+            <p className="mt-1.5 text-center text-[13px] leading-relaxed text-[#6E5255]">
+              Enter your password to change or upload photos for the wedding invitation.
             </p>
 
             <form onSubmit={handleLogin} className="mt-6 flex flex-col gap-4">
               <div>
                 <label
-                  htmlFor="gh-token"
+                  htmlFor="admin-password"
                   className="font-cinzel mb-1.5 block text-[10px] font-semibold tracking-[0.22em] uppercase text-[#967028]"
                 >
-                  GitHub Personal Access Token
+                  Password
                 </label>
                 <div className="relative">
                   <input
-                    id="gh-token"
-                    type={showToken ? 'text' : 'password'}
+                    id="admin-password"
+                    type={showPassword ? 'text' : 'password'}
                     required
-                    value={inputToken}
-                    onChange={(e) => setInputToken(e.target.value)}
-                    placeholder="github_pat_..."
-                    autoComplete="off"
-                    className="w-full rounded-xl border border-[#C49A45]/45 bg-white py-3 pr-11 pl-3.5 font-mono text-[13px] text-[#2F1D1E] placeholder-[#9C8285] focus:border-[#4A0E1C] focus:outline-none"
+                    value={inputPassword}
+                    onChange={(e) => setInputPassword(e.target.value)}
+                    placeholder="Enter password"
+                    autoComplete="current-password"
+                    className="w-full rounded-xl border border-[#C49A45]/45 bg-white py-3 pr-11 pl-3.5 text-[14px] text-[#2F1D1E] placeholder-[#9C8285] focus:border-[#4A0E1C] focus:outline-none"
                   />
                   <button
                     type="button"
-                    onClick={() => setShowToken((v) => !v)}
-                    aria-label={showToken ? 'Hide token' : 'Show token'}
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                     className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#6E5255] hover:text-[#4A0E1C]"
                   >
-                    {showToken ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
@@ -499,61 +511,27 @@ export default function AdminPanel() {
                 {authLoading ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Verifying...</span>
+                    <span>Checking...</span>
                   </>
                 ) : (
                   <>
                     <ShieldCheck className="h-4 w-4" />
-                    <span>Unlock Image Manager</span>
+                    <span>Sign In</span>
                   </>
                 )}
               </button>
             </form>
-
-            {/* Collapsible 60-Second Setup Guide */}
-            <div className="mt-6 border-t border-[#C49A45]/25 pt-4">
-              <button
-                type="button"
-                onClick={() => setGuideOpen((o) => !o)}
-                className="flex w-full cursor-pointer items-center justify-between text-left text-[12px] font-medium text-[#4A0E1C]"
-              >
-                <span>How to create your free GitHub token (60 sec)</span>
-                <ChevronDown
-                  className={`h-4 w-4 text-[#967028] transition-transform ${
-                    guideOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {guideOpen && (
-                <ol className="mt-3 list-decimal space-y-1.5 pl-4 text-[11.5px] leading-relaxed text-[#5C4144]">
-                  <li>
-                    Go to <strong>github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.
-                  </li>
-                  <li>Click <strong>Generate new token</strong> and name it <em>vandip-wedding-admin</em>.</li>
-                  <li>
-                    Under <strong>Repository access</strong>, select <strong>Only select repositories</strong> → choose <strong>{GITHUB_REPO_NAME}</strong>.
-                  </li>
-                  <li>
-                    Under <strong>Repository permissions → Contents</strong>, pick <strong>Read and write</strong>.
-                  </li>
-                  <li>Click <strong>Generate token</strong>, copy it, and paste it above.</li>
-                </ol>
-              )}
-            </div>
           </div>
         ) : (
-          /* AUTHENTICATED DASHBOARD */
+          /* CLIENT DASHBOARD */
           <div className="space-y-10">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8CC82]/30 bg-[#FAF6F0]/95 px-5 py-3.5 text-[12.5px] text-[#4A0E1C]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E8CC82]/30 bg-[#FAF6F0]/95 px-5 py-3.5 text-[12.5px] text-[#4A0E1C]">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-emerald-700" />
-                <span>
-                  Signed in as <strong>@{authUser.login}</strong> &bull; Connected to{' '}
-                  <strong>{authUser.repo}</strong>
-                </span>
+                <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                <span>Tap <strong>Change Image</strong> on any section below, then <strong>Save &amp; Publish</strong>.</span>
               </div>
               <span className="text-[11px] text-[#7D6164]">
-                Every upload auto-publishes via Vercel in ~30&ndash;45s
+                Live site updates in ~30&ndash;45 seconds
               </span>
             </div>
 
@@ -571,7 +549,7 @@ export default function AdminPanel() {
                     <ImageSlotCard
                       key={item.id}
                       item={item}
-                      token={token}
+                      password={password}
                       liveOverride={liveOverrides[item.id]}
                       onPublished={handlePublished}
                     />
