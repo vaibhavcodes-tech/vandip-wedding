@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import templeDoors from '../assets/temple-doors.jpg';
+import envelopeBg from '../assets/envelope-bg.jpg';
 import templeArch from '../assets/temple-arch.jpg';
 import { WEDDING } from '../data/weddingData';
 
@@ -11,13 +11,12 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
   const handleTapOpen = () => {
     if (stage !== 'sealed') return;
     setStage('opening');
-    // Reveal main site right as the temple doors swing wide open
     setTimeout(() => {
       onOpen();
-    }, 820);
+    }, 680);
     setTimeout(() => {
       setStage('done');
-    }, 1850);
+    }, 1750);
   };
 
   if (isOpen && stage === 'done') return null;
@@ -26,27 +25,27 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
     <AnimatePresence>
       {stage !== 'done' && (
         <motion.div
-          key="temple-door-gate"
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#20040A]"
+          key="envelope-gate"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#2B0710]"
           initial={{ opacity: 1 }}
           animate={{ opacity: stage === 'opening' ? 0 : 1 }}
-          transition={{ duration: 0.7, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Ambient royal velvet backdrop for desktop */}
+          {/* Ambient warm glow behind the envelope */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(circle at 50% 48%, rgba(212, 171, 83, 0.2) 0%, rgba(74, 14, 28, 0.65) 48%, rgba(18, 2, 6, 0.98) 100%)',
+                'radial-gradient(circle at 50% 42%, rgba(212, 171, 83, 0.22) 0%, rgba(74, 14, 28, 0.65) 45%, rgba(25, 3, 8, 0.98) 100%)',
             }}
           />
 
-          {/* Centered mobile-ratio 3D temple doorway */}
+          {/* Centered mobile-ratio envelope shell */}
           <div
-            className="relative h-[100dvh] w-full max-w-[460px] overflow-hidden shadow-[0_0_90px_rgba(0,0,0,0.85)]"
-            style={{ perspective: '1600px' }}
+            className="relative h-[100dvh] w-full max-w-[460px] overflow-hidden shadow-[0_0_80px_rgba(0,0,0,0.75)]"
+            style={{ perspective: '1400px' }}
           >
-            {/* Sunlit Temple Archway Preview Behind the Opening Doors */}
+            {/* Sunlit Temple Archway peek revealed as envelope curtains part */}
             <div className="absolute inset-0">
               <img
                 src={templeArch}
@@ -54,77 +53,103 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 aria-hidden="true"
                 className="h-full w-full object-cover object-center"
               />
-              {/* Warm golden light beam bursting softly as doors part */}
-              <motion.div
-                initial={{ opacity: 0.15 }}
-                animate={{ opacity: stage === 'opening' ? [0.25, 0.85, 0.1] : 0.15 }}
-                transition={{ duration: 1.25, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 45%, rgba(255, 246, 214, 0.85) 0%, rgba(232, 204, 130, 0.35) 42%, transparent 72%)',
-                }}
-              />
             </div>
 
-            {/* LEFT ROYAL TEMPLE DOOR (swings outward from left hinge in 3D) */}
+            {/* LEFT SILK CURTAIN / EMBOSSED FLAP */}
             <motion.div
               className="absolute inset-y-0 left-0 w-1/2 overflow-hidden"
-              initial={{ rotateY: 0 }}
-              animate={{ rotateY: stage === 'opening' ? -108 : 0 }}
-              transition={{ duration: 1.35, delay: 0.22, ease: [0.55, 0.05, 0.22, 1] }}
+              initial={{ x: '0%' }}
+              animate={{ x: stage === 'opening' ? '-102%' : '0%' }}
+              transition={{ duration: 1.15, delay: 0.32, ease: [0.65, 0, 0.35, 1] }}
               style={{
-                transformOrigin: 'left center',
-                transformStyle: 'preserve-3d',
-                backfaceVisibility: 'hidden',
-                backgroundImage: `url(${templeDoors})`,
+                backgroundImage: `url(${envelopeBg})`,
                 backgroundSize: '200% 100%',
                 backgroundPosition: 'left center',
-                boxShadow: 'inset -6px 0 18px rgba(0, 0, 0, 0.45)',
+                boxShadow: '12px 0 36px rgba(10, 1, 4, 0.55)',
               }}
             >
-              {/* Subtle vignette & center gold trim */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1A0308]/35 via-transparent to-[#1A0308]/25" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-[1.5px] bg-gradient-to-b from-[#E8CC82]/40 via-[#F5E2AA]/80 to-[#E8CC82]/40" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#26050D]/45 via-transparent to-[#26050D]/30" />
+              <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-[#E8CC82]/20 via-[#E8CC82]/65 to-[#E8CC82]/20" />
             </motion.div>
 
-            {/* RIGHT ROYAL TEMPLE DOOR (swings outward from right hinge in 3D) */}
+            {/* RIGHT SILK CURTAIN / EMBOSSED FLAP */}
             <motion.div
               className="absolute inset-y-0 right-0 w-1/2 overflow-hidden"
-              initial={{ rotateY: 0 }}
-              animate={{ rotateY: stage === 'opening' ? 108 : 0 }}
-              transition={{ duration: 1.35, delay: 0.22, ease: [0.55, 0.05, 0.22, 1] }}
+              initial={{ x: '0%' }}
+              animate={{ x: stage === 'opening' ? '102%' : '0%' }}
+              transition={{ duration: 1.15, delay: 0.32, ease: [0.65, 0, 0.35, 1] }}
               style={{
-                transformOrigin: 'right center',
-                transformStyle: 'preserve-3d',
-                backfaceVisibility: 'hidden',
-                backgroundImage: `url(${templeDoors})`,
+                backgroundImage: `url(${envelopeBg})`,
                 backgroundSize: '200% 100%',
                 backgroundPosition: 'right center',
-                boxShadow: 'inset 6px 0 18px rgba(0, 0, 0, 0.45)',
+                boxShadow: '-12px 0 36px rgba(10, 1, 4, 0.55)',
               }}
             >
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#1A0308]/35 via-transparent to-[#1A0308]/25" />
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-[1.5px] bg-gradient-to-b from-[#E8CC82]/40 via-[#F5E2AA]/80 to-[#E8CC82]/40" />
+              <div className="absolute inset-0 bg-gradient-to-l from-[#26050D]/45 via-transparent to-[#26050D]/30" />
+              <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-[#E8CC82]/20 via-[#E8CC82]/65 to-[#E8CC82]/20" />
             </motion.div>
 
-            {/* Top Royal Name Plaque (clean translucent velvet backing over ornate door carvings) */}
+            {/* TOP ENVELOPE TRIANGULAR FLAP (tip meets exact center 50%) */}
+            <motion.div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[50%]"
+              initial={{ rotateX: 0 }}
+              animate={{ rotateX: stage === 'opening' ? 170 : 0 }}
+              transition={{ duration: 0.9, ease: [0.55, 0.05, 0.25, 1] }}
+              style={{
+                transformOrigin: 'top center',
+                transformStyle: 'preserve-3d',
+                backfaceVisibility: 'hidden',
+              }}
+            >
+              <div
+                className="relative h-full w-full"
+                style={{
+                  clipPath: 'polygon(0 0, 100% 0, 50% 100%)',
+                  backgroundImage: `url(${envelopeBg})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center top',
+                  filter: 'drop-shadow(0 18px 24px rgba(12, 1, 5, 0.65))',
+                }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-b from-[#2B0710]/30 via-transparent to-[#1B0309]/55" />
+              </div>
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+              >
+                <polyline
+                  points="0,0 50,100 100,0"
+                  fill="none"
+                  stroke="url(#flapGold)"
+                  strokeWidth="0.55"
+                />
+                <defs>
+                  <linearGradient id="flapGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#E8CC82" stopOpacity="0.6" />
+                    <stop offset="50%" stopColor="#F5E2AA" stopOpacity="0.95" />
+                    <stop offset="100%" stopColor="#A67C2E" stopOpacity="0.65" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </motion.div>
+
+            {/* Sacred Header Text cleanly inside wide top V-flap */}
             <motion.div
               className="pointer-events-none safe-top absolute inset-x-0 top-5 flex flex-col items-center px-6 text-center"
-              animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? -20 : 0 }}
+              animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? -18 : 0 }}
               transition={{ duration: 0.45 }}
             >
-              <div className="flex flex-col items-center rounded-2xl border border-[#E8CC82]/45 bg-[#2A060E]/82 px-6 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-                <span className="font-cinzel text-[9.5px] tracking-[0.34em] uppercase text-[#E8CC82]">
-                  Wedding Invitation
-                </span>
-                <p className="font-script mt-0.5 p-0 text-[2rem] leading-[1.35] text-[#FBF2DD] sm:text-[2.25rem]">
-                  {WEDDING.groom} &amp; {WEDDING.bride}
-                </p>
-                <span className="font-cinzel text-[10px] tracking-[0.26em] text-[#E8CC82]/85">
-                  {WEDDING.shortDate}
-                </span>
-              </div>
+              <span className="font-cinzel text-[9.5px] tracking-[0.36em] uppercase text-[#E8CC82]/90">
+                Wedding Invitation
+              </span>
+              <div className="mt-1.5 h-px w-14 bg-gradient-to-r from-transparent via-[#E8CC82]/65 to-transparent" />
+              <p className="font-script mt-1 p-0 text-[1.95rem] leading-[1.35] text-[#FBF2DD] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[2.2rem]">
+                {WEDDING.groom} &amp; {WEDDING.bride}
+              </p>
+              <p className="font-cinzel text-[10px] tracking-[0.26em] text-[#E8CC82]/85">
+                {WEDDING.shortDate}
+              </p>
             </motion.div>
 
             {/* CENTRAL 3D METALLIC GOLD WAX SEAL — EXACT CENTER (50%, 50%) */}
@@ -133,13 +158,13 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 type="button"
                 onClick={handleTapOpen}
                 aria-label="Tap to open wedding invitation"
-                className={`wax-seal relative flex h-28 w-28 cursor-pointer items-center justify-center rounded-full border border-[#F5E2AA]/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CC82] ${
+                className={`wax-seal relative flex h-28 w-28 cursor-pointer items-center justify-center rounded-full border border-[#F5E2AA]/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8CC82] ${
                   stage === 'sealed' ? 'animate-seal-breathe' : ''
                 }`}
                 whileTap={{ scale: 0.92 }}
                 animate={
                   stage === 'opening'
-                    ? { scale: [1, 1.18, 0], opacity: [1, 1, 0], rotate: [0, -6, 16] }
+                    ? { scale: [1, 1.15, 0], opacity: [1, 1, 0], rotate: [0, -8, 18] }
                     : { scale: 1, opacity: 1 }
                 }
                 transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
@@ -153,14 +178,14 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                     <span>H</span>
                   </span>
                 </div>
-                <span className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-[#FFF1C4]/35" />
+                <span className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-[#FFF1C4]/30" />
               </motion.button>
 
               {stage === 'opening' && (
                 <motion.div
-                  initial={{ scale: 0.5, opacity: 0.95 }}
-                  animate={{ scale: 3.4, opacity: 0 }}
-                  transition={{ duration: 0.95, ease: 'easeOut' }}
+                  initial={{ scale: 0.5, opacity: 0.9 }}
+                  animate={{ scale: 3.2, opacity: 0 }}
+                  transition={{ duration: 0.9, ease: 'easeOut' }}
                   className="pointer-events-none absolute h-24 w-24 rounded-full border-2 border-[#E8CC82]"
                 />
               )}
@@ -175,11 +200,11 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               <motion.div
                 animate={{ y: [0, -5, 0] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="flex items-center gap-2 rounded-full border border-[#E8CC82]/55 bg-[#2A060E]/82 px-5 py-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-sm"
+                className="flex items-center gap-2 rounded-full border border-[#E8CC82]/40 bg-[#26050D]/55 px-5 py-2.5 backdrop-blur-sm"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#E8CC82]" />
-                <span className="font-cinzel text-[10.5px] font-medium tracking-[0.26em] uppercase text-[#F9EED1]">
-                  Tap to Open Doors
+                <span className="font-cinzel text-[11px] font-medium tracking-[0.26em] uppercase text-[#F9EED1]">
+                  Tap Seal to Open
                 </span>
               </motion.div>
             </motion.div>
