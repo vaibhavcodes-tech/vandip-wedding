@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import FloralCorners from './FloralCorners';
@@ -21,6 +21,18 @@ export default function CoupleGallery() {
   const closeLightbox = () => setActiveIndex(null);
   const showPrev = () => setActiveIndex((i) => (i - 1 + PHOTOS.length) % PHOTOS.length);
   const showNext = () => setActiveIndex((i) => (i + 1) % PHOTOS.length);
+
+  // Close with Escape & navigate with Arrow keys on desktop
+  useEffect(() => {
+    if (activeIndex === null) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showPrev();
+      if (e.key === 'ArrowRight') showNext();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeIndex]);
 
   return (
     <section
@@ -100,7 +112,7 @@ export default function CoupleGallery() {
         ))}
       </div>
 
-      {/* Fullscreen Touch-Friendly Lightbox */}
+      {/* Redesigned Luxury Editorial Lightbox — snug portrait frame, anchored close button & gold dot nav */}
       <AnimatePresence>
         {activeIndex !== null && (
           <motion.div
@@ -108,56 +120,109 @@ export default function CoupleGallery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#180308]/95 p-4 backdrop-blur-md"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#140206]/92 p-5 backdrop-blur-lg"
             onClick={closeLightbox}
           >
-            <button
-              type="button"
-              onClick={closeLightbox}
-              aria-label="Close photo viewer"
-              className="safe-top absolute top-4 right-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/40 bg-[#4A0E1C]/80 text-[#FAF6F0]"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            {/* Ambient warm maroon glow behind the photo */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(circle at 50% 50%, rgba(196, 154, 69, 0.14) 0%, rgba(74, 14, 28, 0.35) 38%, transparent 72%)',
+              }}
+            />
 
             <motion.div
               key={activeIndex}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.3 }}
-              className="relative w-full max-w-[420px]"
+              initial={{ opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 12 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex w-full max-w-[360px] flex-col items-center sm:max-w-[380px]"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
-                src={PHOTOS[activeIndex].src}
-                alt={PHOTOS[activeIndex].alt}
-                className="max-h-[76svh] w-full rounded-2xl border border-[#C49A45]/45 object-contain shadow-2xl"
-              />
-              <p className="font-serif-editorial mt-3 text-center text-lg italic text-[#F5E6C8]">
-                {PHOTOS[activeIndex].caption}
-              </p>
+              {/* Snug Gold-Trimmed Portrait Frame (zero dark side bars!) */}
+              <div className="relative aspect-[3/4] w-full max-h-[76svh] rounded-[24px] border border-[#E8CC82]/55 bg-[#2A060E] p-1.5 shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
+                {/* Close button anchored cleanly RIGHT on the card's top-right corner */}
+                <button
+                  type="button"
+                  onClick={closeLightbox}
+                  aria-label="Close photo viewer"
+                  className="absolute top-3.5 right-3.5 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#F5DF9F]/65 bg-[#1E040A]/75 text-[#FFF4DC] shadow-[0_6px_18px_rgba(0,0,0,0.5)] backdrop-blur-md transition hover:bg-[#4A0E1C] active:scale-90"
+                >
+                  <X className="h-4 w-4" />
+                </button>
 
-              <div className="mt-4 flex items-center justify-center gap-6">
+                {/* Prev / Next arrows overlaid cleanly inside the left & right edges */}
                 <button
                   type="button"
                   onClick={showPrev}
                   aria-label="Previous photo"
-                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/40 bg-[#4A0E1C]/80 text-[#FAF6F0]"
+                  className="absolute top-1/2 left-3 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/50 bg-[#1E040A]/65 text-[#FFF4DC] backdrop-blur-md transition hover:bg-[#4A0E1C] active:scale-90"
                 >
-                  <ChevronLeft className="h-5 w-5" />
+                  <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="font-cinzel text-[11px] tracking-[0.28em] text-[#E8CC82]">
-                  {activeIndex + 1} / {PHOTOS.length}
-                </span>
                 <button
                   type="button"
                   onClick={showNext}
                   aria-label="Next photo"
-                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/40 bg-[#4A0E1C]/80 text-[#FAF6F0]"
+                  className="absolute top-1/2 right-3 z-20 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/50 bg-[#1E040A]/65 text-[#FFF4DC] backdrop-blur-md transition hover:bg-[#4A0E1C] active:scale-90"
                 >
-                  <ChevronRight className="h-5 w-5" />
+                  <ChevronRight className="h-4 w-4" />
                 </button>
+
+                <div className="relative h-full w-full overflow-hidden rounded-[18px]">
+                  <motion.img
+                    src={PHOTOS[activeIndex].src}
+                    alt={PHOTOS[activeIndex].alt}
+                    drag="x"
+                    dragConstraints={{ left: 0, right: 0 }}
+                    dragElastic={0.18}
+                    onDragEnd={(_, info) => {
+                      if (info.offset.x < -55) showNext();
+                      else if (info.offset.x > 55) showPrev();
+                    }}
+                    className="h-full w-full cursor-grab object-cover object-top active:cursor-grabbing select-none"
+                  />
+
+                  {/* Soft vintage bottom gradient inside photo holding caption */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%]"
+                    style={{
+                      background:
+                        'linear-gradient(to top, rgba(24, 3, 8, 0.9) 0%, rgba(46, 8, 17, 0.45) 55%, transparent 100%)',
+                    }}
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-4 text-center">
+                    <span className="mb-1.5 h-px w-8 bg-gradient-to-r from-transparent via-[#E8CC82]/85 to-transparent" />
+                    <p className="font-serif-editorial text-[1.2rem] tracking-wide italic text-[#FFF4DC] drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                      {PHOTOS[activeIndex].caption}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Minimal Antique-Gold Dot Pagination Below Photo */}
+              <div className="mt-4 flex items-center justify-center gap-2.5">
+                {PHOTOS.map((p, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={p.caption}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      aria-label={`View photo ${idx + 1}`}
+                      className={`cursor-pointer rounded-full transition-all duration-300 ${
+                        isActive
+                          ? 'h-2 w-6 bg-gradient-to-r from-[#C99B3D] via-[#FFF0B8] to-[#C99B3D]'
+                          : 'h-2 w-2 bg-[#E8CC82]/40 hover:bg-[#E8CC82]/70'
+                      }`}
+                    />
+                  );
+                })}
               </div>
             </motion.div>
           </motion.div>
