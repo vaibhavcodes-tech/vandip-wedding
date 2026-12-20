@@ -2,38 +2,44 @@ import { motion } from 'framer-motion';
 import floralCorner from '../assets/floral-corner.png';
 
 /**
- * Reusable transparent watercolor floral corner sprays (mirrored cleanly from floral-corner.png).
+ * Reusable transparent watercolor floral corner sprays.
+ * Mirror transforms live on the outer wrapper so Framer Motion scale/opacity never overrides flip angles!
  */
 export default function FloralCorners({
   positions = ['top-left', 'top-right'],
   size = 'w-32 sm:w-36',
-  opacity = 'opacity-90',
+  opacity = 0.9,
 }) {
-  const map = {
-    'top-left': 'top-0 left-0 origin-top-left',
-    'top-right': 'top-0 right-0 -scale-x-100 origin-top-right',
-    'bottom-left': 'bottom-0 left-0 -scale-y-100 origin-bottom-left',
-    'bottom-right': 'bottom-0 right-0 -scale-x-100 -scale-y-100 origin-bottom-right',
+  const layout = {
+    'top-left': { pos: 'top-0 left-0', flip: 'none', origin: 'top left' },
+    'top-right': { pos: 'top-0 right-0', flip: 'scaleX(-1)', origin: 'top right' },
+    'bottom-left': { pos: 'bottom-0 left-0', flip: 'scaleY(-1)', origin: 'bottom left' },
+    'bottom-right': { pos: 'bottom-0 right-0', flip: 'scale(-1, -1)', origin: 'bottom right' },
   };
 
   return (
     <>
       {positions.map((pos, idx) => {
-        const isLeft = pos.includes('left');
+        const cfg = layout[pos];
+        if (!cfg) return null;
         return (
-          <motion.img
+          <div
             key={pos}
-            src={floralCorner}
-            alt=""
             aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.88 }}
-            whileInView={{ opacity: 0.92, scale: 1 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.95, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className={`pointer-events-none absolute z-10 select-none ${size} ${opacity} ${map[pos]} ${
-              isLeft ? '' : ''
-            }`}
-          />
+            className={`pointer-events-none absolute z-10 select-none ${size} ${cfg.pos}`}
+          >
+            <div style={{ transform: cfg.flip, transformOrigin: 'center center' }}>
+              <motion.img
+                src={floralCorner}
+                alt=""
+                initial={{ opacity: 0, scale: 0.86 }}
+                whileInView={{ opacity, scale: 1 }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.9, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="block h-auto w-full"
+              />
+            </div>
+          </div>
         );
       })}
     </>

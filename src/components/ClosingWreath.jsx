@@ -366,23 +366,33 @@ export default function ClosingWreath() {
           className="pointer-events-none absolute inset-x-12 top-16 bottom-10 z-0 rounded-t-[190px] border border-[#E8CC82]/18"
         />
 
-        {/* Blooming Burgundy, Ivory & Gold Floral Clusters Framing the Lower Arch */}
-        <motion.img
-          src={floralCorner}
-          alt=""
+        {/* Blooming Burgundy, Ivory & Gold Floral Clusters Framing the Lower Arch (flip on outer div so Framer scale never overrides!) */}
+        <div
           aria-hidden="true"
-          animate={{ opacity: curtainsOpen ? 0.95 : 0, scale: curtainsOpen ? 1 : 0.9 }}
-          transition={{ duration: 0.9, delay: curtainsOpen ? 0.45 : 0 }}
-          className="pointer-events-none absolute bottom-0 left-0 z-20 w-36 -scale-y-100 select-none sm:w-44"
-        />
-        <motion.img
-          src={floralCorner}
-          alt=""
+          className="pointer-events-none absolute bottom-0 left-0 z-20 w-36 select-none sm:w-44"
+          style={{ transform: 'scaleY(-1)' }}
+        >
+          <motion.img
+            src={floralCorner}
+            alt=""
+            animate={{ opacity: curtainsOpen ? 0.95 : 0, scale: curtainsOpen ? 1 : 0.9 }}
+            transition={{ duration: 0.9, delay: curtainsOpen ? 0.45 : 0 }}
+            className="block h-auto w-full"
+          />
+        </div>
+        <div
           aria-hidden="true"
-          animate={{ opacity: curtainsOpen ? 0.95 : 0, scale: curtainsOpen ? 1 : 0.9 }}
-          transition={{ duration: 0.9, delay: curtainsOpen ? 0.52 : 0 }}
-          className="pointer-events-none absolute right-0 bottom-0 z-20 w-36 -scale-x-100 -scale-y-100 select-none sm:w-44"
-        />
+          className="pointer-events-none absolute right-0 bottom-0 z-20 w-36 select-none sm:w-44"
+          style={{ transform: 'scale(-1, -1)' }}
+        >
+          <motion.img
+            src={floralCorner}
+            alt=""
+            animate={{ opacity: curtainsOpen ? 0.95 : 0, scale: curtainsOpen ? 1 : 0.9 }}
+            transition={{ duration: 0.9, delay: curtainsOpen ? 0.52 : 0 }}
+            className="block h-auto w-full"
+          />
+        </div>
 
         {/* Content Inside the Illuminated Palace Arch (reveals cleanly as curtains part!) */}
         <motion.div

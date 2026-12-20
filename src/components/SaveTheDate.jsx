@@ -36,7 +36,7 @@ export default function SaveTheDate() {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F5EDE1]/70 to-[#FAF6F0] px-6 py-16 text-center">
-      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-28 sm:w-32" opacity="opacity-75" />
+      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-28 sm:w-32" opacity={0.8} />
       {/* Ornate Modern Gold Arch Card (Ref 1 inspired) */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -50,7 +50,7 @@ export default function SaveTheDate() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="font-script text-[2.45rem] leading-[1.38] text-[#4A0E1C]"
+          className="font-script text-[2.25rem] leading-[1.38] text-[#4A0E1C] sm:text-[2.4rem]"
         >
           Save the Date
         </motion.p>

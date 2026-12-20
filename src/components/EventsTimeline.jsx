@@ -38,7 +38,7 @@ export default function EventsTimeline() {
       id="functions"
       className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F6EEE3]/75 to-[#FAF6F0] px-6 py-16 text-center"
     >
-      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-24 sm:w-28" opacity="opacity-65" />
+      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-24 sm:w-28" opacity={0.72} />
       {/* Burgundy & Gold Botanical Floral Crown Divider (Ref 2 inspired) */}
       <motion.div
         initial={{ opacity: 0, y: 18 }}

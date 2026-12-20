@@ -75,35 +75,49 @@ export default function GanpatiHero() {
       {/* Lush Top Royal Floral Canopy & Hanging Gold Bells (strictly above y=22%, zero overlap with text!) */}
       <HangingGoldBells />
 
-      <motion.img
-        src={floralCrown}
-        alt=""
+      <div
         aria-hidden="true"
-        initial={{ opacity: 0, y: -12, scale: 0.94 }}
-        animate={{ opacity: 0.96, y: 0, scale: 1 }}
-        transition={{ duration: 1.0, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute -top-3 left-1/2 z-[7] w-[82%] max-w-[380px] -translate-x-1/2 -scale-y-100 select-none drop-shadow-[0_6px_14px_rgba(74,14,28,0.16)]"
-      />
+        className="pointer-events-none absolute -top-3 left-1/2 z-[7] w-[82%] max-w-[380px] select-none"
+        style={{ transform: 'translateX(-50%) scaleY(-1)' }}
+      >
+        <motion.img
+          src={floralCrown}
+          alt=""
+          initial={{ opacity: 0, y: 12, scale: 0.94 }}
+          animate={{ opacity: 0.96, y: 0, scale: 1 }}
+          transition={{ duration: 1.0, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="block h-auto w-full drop-shadow-[0_6px_14px_rgba(74,14,28,0.16)]"
+        />
+      </div>
 
-      {/* Rich deep burgundy & antique gold rose clusters framing both upper corners */}
-      <motion.img
-        src={floralCorner}
-        alt=""
+      {/* Rich deep burgundy & antique gold rose clusters framing both upper corners symmetrically */}
+      <div
         aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 0.96, scale: 1 }}
-        transition={{ duration: 0.95, delay: 0.25 }}
-        className="pointer-events-none absolute -top-1 -left-1 z-[8] w-32 select-none drop-shadow-[0_4px_12px_rgba(74,14,28,0.14)] sm:w-36"
-      />
-      <motion.img
-        src={floralCorner}
-        alt=""
+        className="pointer-events-none absolute -top-1 -left-1 z-[8] w-32 select-none sm:w-36"
+      >
+        <motion.img
+          src={floralCorner}
+          alt=""
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 0.96, scale: 1 }}
+          transition={{ duration: 0.95, delay: 0.25 }}
+          className="block h-auto w-full drop-shadow-[0_4px_12px_rgba(74,14,28,0.14)]"
+        />
+      </div>
+      <div
         aria-hidden="true"
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 0.96, scale: 1 }}
-        transition={{ duration: 0.95, delay: 0.35 }}
-        className="pointer-events-none absolute -top-1 -right-1 z-[8] w-32 -scale-x-100 select-none drop-shadow-[0_4px_12px_rgba(74,14,28,0.14)] sm:w-36"
-      />
+        className="pointer-events-none absolute -top-1 -right-1 z-[8] w-32 select-none sm:w-36"
+        style={{ transform: 'scaleX(-1)' }}
+      >
+        <motion.img
+          src={floralCorner}
+          alt=""
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 0.96, scale: 1 }}
+          transition={{ duration: 0.95, delay: 0.35 }}
+          className="block h-auto w-full drop-shadow-[0_4px_12px_rgba(74,14,28,0.14)]"
+        />
+      </div>
 
       {/* Soft Luminous Center Feather strictly inside the arch */}
       <div

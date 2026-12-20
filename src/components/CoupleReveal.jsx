@@ -40,8 +40,8 @@ export default function CoupleReveal() {
         className="pointer-events-none relative z-20 -mt-[2.9rem] mb-4 w-[112%] max-w-[440px] shrink-0 select-none drop-shadow-[0_8px_18px_rgba(74,14,28,0.12)] sm:-mt-[3.5rem]"
       />
 
-      {/* Lush Burgundy, Ivory & Gold Floral Corner Vines blooming beneath */}
-      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-28 sm:w-32" opacity="opacity-75" />
+      {/* Lush Burgundy, Ivory & Gold Floral Corner Vines symmetrically framing both sides */}
+      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-28 sm:w-32" opacity={0.85} />
       {/* Editorial Header (slides in from opposite sides) */}
       <div className="flex flex-col items-center">
         <motion.p

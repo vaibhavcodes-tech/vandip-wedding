@@ -39,7 +39,7 @@ export default function CoupleGallery() {
       id="gallery"
       className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F8F1E7]/80 to-[#FAF6F0] py-16 text-center"
     >
-      <FloralCorners positions={['top-right']} size="w-28 sm:w-32" opacity="opacity-70" />
+      <FloralCorners positions={['top-right']} size="w-28 sm:w-32" opacity={0.78} />
       <div className="px-6">
         <motion.p
           initial={{ opacity: 0, x: -38 }}
