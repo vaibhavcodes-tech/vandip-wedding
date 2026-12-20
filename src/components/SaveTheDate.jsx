@@ -35,7 +35,7 @@ export default function SaveTheDate() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F5EDE1]/65 to-[#FAF6F0] px-6 pt-20 pb-16 text-center">
+    <section className="relative overflow-hidden px-6 pt-20 pb-16 text-center">
       {/* Mirrored top-left & top-right corner floral sprays matching Our Gallery */}
       <FloralCorners positions={['top-left', 'top-right']} size="w-28 sm:w-32" opacity={0.82} />
 

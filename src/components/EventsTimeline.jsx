@@ -35,7 +35,7 @@ export default function EventsTimeline() {
   return (
     <section
       id="functions"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F6EEE3]/75 to-[#FAF6F0] px-6 pt-4 pb-16 text-center"
+      className="relative overflow-hidden px-6 pt-4 pb-16 text-center"
     >
       {/* Burgundy & Gold Botanical Floral Crown Divider rotated 180° upward */}
       <div
