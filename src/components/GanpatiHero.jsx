@@ -3,7 +3,53 @@ import { ChevronDown } from 'lucide-react';
 import templeArch from '../assets/temple-arch.jpg';
 import ganpatiImg from '../assets/ganpati.png';
 import floralCorner from '../assets/floral-corner.png';
+import floralCrown from '../assets/floral-crown.png';
 import { WEDDING } from '../data/weddingData';
+
+function HangingGoldBells() {
+  const strands = [
+    { x: 11, len: 52 },
+    { x: 20, len: 32 },
+    { x: 80, len: 32 },
+    { x: 89, len: 52 },
+  ];
+  return (
+    <svg
+      viewBox="0 0 100 72"
+      className="pointer-events-none absolute inset-x-0 top-0 z-[6] w-full overflow-visible"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="heroBellGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#9A6F24" />
+          <stop offset="50%" stopColor="#F5E2A6" />
+          <stop offset="100%" stopColor="#A67C2E" />
+        </linearGradient>
+      </defs>
+      {strands.map((s, idx) => (
+        <motion.g
+          key={idx}
+          style={{ transformOrigin: `${s.x}px 0px` }}
+          animate={{ rotate: [idx < 2 ? -2 : 2, idx < 2 ? 2 : -2, idx < 2 ? -2 : 2] }}
+          transition={{ duration: 4.6 + idx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          {/* Delicate gold chain + pearls */}
+          <line x1={s.x} y1="0" x2={s.x} y2={s.len} stroke="url(#heroBellGold)" strokeWidth="0.65" />
+          <circle cx={s.x} cy={s.len * 0.35} r="1.2" fill="#FFF7E2" />
+          <circle cx={s.x} cy={s.len * 0.62} r="1.35" fill="url(#heroBellGold)" />
+          <circle cx={s.x} cy={s.len * 0.8} r="1.05" fill="#FFF7E2" />
+          {/* Tiny ornate temple bell */}
+          <path
+            d={`M${s.x - 2.6},${s.len + 4.4} Q${s.x},${s.len - 1.2} ${s.x + 2.6},${s.len + 4.4} Z`}
+            fill="url(#heroBellGold)"
+          />
+          <circle cx={s.x} cy={s.len + 5.1} r="0.95" fill="#6D4B12" />
+        </motion.g>
+      ))}
+    </svg>
+  );
+}
 
 export default function GanpatiHero() {
   return (
@@ -27,24 +73,37 @@ export default function GanpatiHero() {
         }}
       />
 
-      {/* Matching deep burgundy & antique gold rose clusters anchoring the outer top corners */}
+      {/* Lush Top Royal Floral Canopy & Hanging Gold Bells (strictly above y=22%, zero overlap with text!) */}
+      <HangingGoldBells />
+
+      <motion.img
+        src={floralCrown}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, y: -12, scale: 0.94 }}
+        animate={{ opacity: 0.96, y: 0, scale: 1 }}
+        transition={{ duration: 1.0, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute -top-3 left-1/2 z-[7] w-[82%] max-w-[380px] -translate-x-1/2 -scale-y-100 select-none drop-shadow-[0_6px_14px_rgba(74,14,28,0.16)]"
+      />
+
+      {/* Rich deep burgundy & antique gold rose clusters framing both upper corners */}
       <motion.img
         src={floralCorner}
         alt=""
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 0.92, scale: 1 }}
+        animate={{ opacity: 0.96, scale: 1 }}
         transition={{ duration: 0.95, delay: 0.25 }}
-        className="pointer-events-none absolute top-0 left-0 z-[5] w-24 select-none sm:w-28"
+        className="pointer-events-none absolute -top-1 -left-1 z-[8] w-32 select-none drop-shadow-[0_4px_12px_rgba(74,14,28,0.14)] sm:w-36"
       />
       <motion.img
         src={floralCorner}
         alt=""
         aria-hidden="true"
         initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 0.92, scale: 1 }}
+        animate={{ opacity: 0.96, scale: 1 }}
         transition={{ duration: 0.95, delay: 0.35 }}
-        className="pointer-events-none absolute top-0 right-0 z-[5] w-24 -scale-x-100 select-none sm:w-28"
+        className="pointer-events-none absolute -top-1 -right-1 z-[8] w-32 -scale-x-100 select-none drop-shadow-[0_4px_12px_rgba(74,14,28,0.14)] sm:w-36"
       />
 
       {/* Soft Luminous Center Feather strictly inside the arch */}
