@@ -25,21 +25,13 @@ export default function GanpatiHero() {
         }}
       />
 
-      {/* Seamless multi-stop atmospheric blend at bottom (melts pond + pillar bases into ivory Slide 2) */}
+      {/* Gentle atmospheric mist ONLY at very bottom 5% so pond water kisses the floral garland with zero white band */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-px h-[10%]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[5%]"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(250, 246, 240, 0) 0%, rgba(250, 246, 240, 0.3) 42%, rgba(250, 246, 240, 0.8) 76%, #FAF6F0 100%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%]"
-        style={{
-          background:
-            'radial-gradient(ellipse 75% 70% at 50% 10%, transparent 45%, rgba(250, 246, 240, 0.85) 100%)',
+            'linear-gradient(to bottom, rgba(250, 246, 240, 0) 0%, rgba(250, 246, 240, 0.55) 65%, #FAF6F0 100%)',
         }}
       />
 

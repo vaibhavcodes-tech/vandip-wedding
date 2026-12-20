@@ -27,17 +27,17 @@ export default function CoupleReveal() {
   const imageY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
-    <section className="relative -mt-6 flex flex-col items-center overflow-visible bg-gradient-to-b from-transparent via-[#FAF6F0]/80 to-[#FAF6F0] px-6 pt-12 pb-16 text-center">
-      {/* Continuous blooming botanical garland bridging Slide 1 swan pond into Slide 2 smoothly */}
+    <section className="relative z-20 flex flex-col items-center overflow-visible px-6 pt-0 pb-16 text-center">
+      {/* Wide blooming botanical garland sitting directly along the swan pond shoreline (eliminates gap & seam) */}
       <motion.img
         src={floralCrown}
         alt=""
         aria-hidden="true"
-        initial={{ opacity: 0, y: 12, scale: 0.94 }}
-        whileInView={{ opacity: 0.96, y: 0, scale: 1 }}
+        initial={{ opacity: 0, y: 10, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none relative z-20 -mt-10 mb-5 w-[270px] select-none drop-shadow-[0_6px_16px_rgba(74,14,28,0.1)] sm:w-[300px]"
+        className="pointer-events-none relative z-20 -mt-[2.9rem] mb-4 w-[112%] max-w-[440px] shrink-0 select-none drop-shadow-[0_8px_18px_rgba(74,14,28,0.12)] sm:-mt-[3.5rem]"
       />
 
       {/* Lush Burgundy, Ivory & Gold Floral Corner Vines blooming beneath */}
