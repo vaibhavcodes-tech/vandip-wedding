@@ -42,10 +42,17 @@ export default function App() {
     };
   }, []);
 
-  // Lock body scroll while the envelope is sealed
+  // Lock scroll cleanly while envelope is sealed, and fully release both html & body on open (fixes Android Chrome scroll lock)
   useEffect(() => {
-    document.body.style.overflow = opened ? '' : 'hidden';
+    if (!opened) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
     return () => {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
   }, [opened]);
@@ -101,8 +108,8 @@ export default function App() {
           />
         )}
 
-        {/* Mobile-First Luxury Invitation Canvas (max 460px centered on desktop, full-bleed on phone) */}
-        <main className="paper-ivory deckled-frame relative mx-auto w-full max-w-[460px] overflow-hidden sm:rounded-[28px]">
+        {/* Mobile-First Luxury Invitation Canvas (overflow-x-clip prevents creating nested scroll container on Android) */}
+        <main className="paper-ivory deckled-frame relative mx-auto w-full max-w-[460px] overflow-x-clip sm:rounded-[28px]">
           <GanpatiHero />
           <CoupleReveal />
           <SaveTheDate />

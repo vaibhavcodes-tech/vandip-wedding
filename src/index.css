@@ -16,17 +16,17 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--maroon-deep);
     color: var(--ink);
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
+    min-height: 100%;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
   }
 }
 

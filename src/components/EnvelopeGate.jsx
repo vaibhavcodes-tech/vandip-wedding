@@ -105,7 +105,9 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
       {stage !== 'done' && (
         <motion.div
           key="envelope-gate"
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#2B0710]"
+          className={`fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#2B0710] ${
+            stage === 'opening' ? 'pointer-events-none' : ''
+          }`}
           initial={{ opacity: 1 }}
           animate={{ opacity: stage === 'opening' ? 0 : 1 }}
           transition={{ duration: 0.75, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}

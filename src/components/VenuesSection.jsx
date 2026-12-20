@@ -7,7 +7,7 @@ export default function VenuesSection() {
   return (
     <section
       id="venues"
-      className="relative overflow-hidden px-6 pt-6 pb-14 text-center"
+      className="relative overflow-x-clip px-6 pt-6 pb-14 text-center"
     >
       {/* Big centered botanical floral crown rotated 180° upward right between the corner roses */}
       <div

@@ -37,7 +37,7 @@ export default function CoupleGallery() {
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden pt-16 pb-4 text-center"
+      className="relative overflow-x-clip pt-16 pb-4 text-center"
     >
       <FloralCorners positions={['top-left', 'top-right']} size="w-28 sm:w-32" opacity={0.82} />
       <div className="px-6">
@@ -61,8 +61,11 @@ export default function CoupleGallery() {
         </motion.p>
       </div>
 
-      {/* Mobile-First Snap-Scroll Swipe Carousel */}
-      <div className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4">
+      {/* Mobile-First Snap-Scroll Swipe Carousel (pan-x pan-y allows one-finger vertical scroll on Android!) */}
+      <div
+        className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4"
+        style={{ touchAction: 'pan-x pan-y', WebkitOverflowScrolling: 'touch' }}
+      >
         {PHOTOS.map((photo, idx) => (
           <motion.button
             key={photo.caption}

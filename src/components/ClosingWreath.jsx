@@ -282,7 +282,7 @@ export default function ClosingWreath() {
         className={`relative flex min-h-[92svh] flex-col items-center overflow-hidden bg-[#2B0710] text-center text-[#FAF6F0] ${
           !curtainsOpen ? 'cursor-pointer' : ''
         }`}
-        style={{ clipPath: 'url(#velvetArchClip)' }}
+        style={{ clipPath: 'url(#velvetArchClip)', touchAction: 'pan-y' }}
       >
         {/* Golden Touch Ripple Sparks wherever user taps */}
         <AnimatePresence>
