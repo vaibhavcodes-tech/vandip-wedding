@@ -160,25 +160,31 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/80" />
               </div>
 
-              <div className="relative mt-2 flex flex-col items-center">
-                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.24] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
+              <div className="relative mt-4 flex flex-col items-center gap-2">
+                <p className="font-serif-editorial text-[1.95rem] leading-none font-semibold tracking-[0.18em] uppercase text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.15rem]">
                   {WEDDING.groom}
                 </p>
-                <span className="font-serif-editorial -my-2 text-[1.15rem] italic text-[#E8CC82] drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">
-                  &amp;
-                </span>
-                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.24] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
+
+                <div className="flex items-center gap-2.5">
+                  <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#E8CC82]/85" />
+                  <span className="font-serif-editorial text-[1.1rem] leading-none italic text-[#F5DF9F] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+                    &amp;
+                  </span>
+                  <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
+                </div>
+
+                <p className="font-serif-editorial text-[1.95rem] leading-none font-semibold tracking-[0.18em] uppercase text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.15rem]">
                   {WEDDING.bride}
                 </p>
               </div>
 
-              {/* Clean borderless editorial date (no boxy dark pill, fits neatly inside V-flap) */}
-              <div className="relative mt-2.5 flex flex-col items-center gap-1">
-                <span className="h-px w-12 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
-                <p className="font-cinzel text-[9.5px] font-medium tracking-[0.3em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
+              {/* Clean borderless editorial date (fits neatly inside V-flap) */}
+              <div className="relative mt-4 flex flex-col items-center gap-1.5">
+                <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
+                <p className="font-cinzel text-[9.5px] font-medium tracking-[0.3em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                   01 &middot; Feb &middot; 2027
                 </p>
-                <span className="h-px w-12 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
+                <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
               </div>
             </motion.div>
 
