@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import floralCorner from '../assets/floral-corner.png';
+import { useWeddingImages } from '../context/ImagesContext';
 import { WEDDING } from '../data/weddingData';
 
 function GoldChandelier() {
@@ -214,6 +214,8 @@ function VelvetCurtainSide({ side = 'left', isOpen }) {
 }
 
 export default function ClosingWreath() {
+  const { images } = useWeddingImages();
+  const floralCorner = images['floral-corner'];
   const [curtainsOpen, setCurtainsOpen] = useState(false);
   const [ripples, setRipples] = useState([]);
 

@@ -11,7 +11,7 @@ import {
   MapPin,
   CalendarPlus,
 } from 'lucide-react';
-import floralCrown from '../assets/floral-crown.png';
+import { useWeddingImages } from '../context/ImagesContext';
 import { WEDDING } from '../data/weddingData';
 import { downloadIcsEvent } from '../utils/calendar';
 
@@ -25,6 +25,8 @@ const ICON_MAP = {
 };
 
 export default function EventsTimeline() {
+  const { images } = useWeddingImages();
+  const floralCrown = images['floral-crown'];
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,

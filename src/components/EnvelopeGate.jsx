@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import envelopeBg from '../assets/envelope-bg.jpg';
-import templeArch from '../assets/temple-arch.jpg';
+import { useWeddingImages } from '../context/ImagesContext';
 import WaxSealCrest from './WaxSealCrest';
 import { WEDDING } from '../data/weddingData';
 
@@ -85,6 +84,9 @@ function EnvelopeGoldAtmosphere() {
 }
 
 export default function EnvelopeGate({ isOpen, onOpen }) {
+  const { images } = useWeddingImages();
+  const envelopeBg = images['envelope-bg'];
+  const templeArch = images['temple-arch'];
   const [stage, setStage] = useState('sealed'); // sealed -> opening -> done
 
   const handleTapOpen = () => {

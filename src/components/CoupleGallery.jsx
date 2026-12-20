@@ -1,20 +1,17 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useWeddingImages } from '../context/ImagesContext';
 import FloralCorners from './FloralCorners';
-import heroArch from '../assets/couple/hero-arch.jpg';
-import gallery1 from '../assets/couple/gallery-1.jpg';
-import gallery2 from '../assets/couple/gallery-2.jpg';
-import gallery3 from '../assets/couple/gallery-3.jpg';
-
-const PHOTOS = [
-  { src: gallery1, caption: 'Forever Begins Here', alt: 'Couple walking together in a heritage courtyard' },
-  { src: gallery2, caption: 'Golden Evenings', alt: 'Couple smiling under warm fairy lights' },
-  { src: gallery3, caption: 'Dandiya Nights', alt: 'Couple celebrating Dandiya Raas together' },
-  { src: heroArch, caption: 'Two Hearts, One Promise', alt: 'Couple royal wedding portrait' },
-];
 
 export default function CoupleGallery() {
+  const { images } = useWeddingImages();
+  const PHOTOS = [
+    { src: images['gallery-1'], caption: 'Forever Begins Here', alt: 'Couple walking together in a heritage courtyard' },
+    { src: images['gallery-2'], caption: 'Golden Evenings', alt: 'Couple smiling under warm fairy lights' },
+    { src: images['gallery-3'], caption: 'Dandiya Nights', alt: 'Couple celebrating Dandiya Raas together' },
+    { src: images['hero-arch'], caption: 'Two Hearts, One Promise', alt: 'Couple royal wedding portrait' },
+  ];
   const [activeIndex, setActiveIndex] = useState(null);
 
   const openLightbox = (idx) => setActiveIndex(idx);

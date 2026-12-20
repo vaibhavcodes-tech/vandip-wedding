@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import heroArch from '../assets/couple/hero-arch.jpg';
-import floralCrown from '../assets/floral-crown.png';
+import { useWeddingImages } from '../context/ImagesContext';
 import { WEDDING } from '../data/weddingData';
 
 function DiamondStar({ className = '' }) {
@@ -18,6 +17,9 @@ function DiamondStar({ className = '' }) {
 }
 
 export default function CoupleReveal() {
+  const { images } = useWeddingImages();
+  const heroArch = images['hero-arch'];
+  const floralCrown = images['floral-crown'];
   const archRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: archRef,

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { ImagesProvider } from './context/ImagesContext';
 import EnvelopeGate from './components/EnvelopeGate';
 import FloatingControls from './components/FloatingControls';
 import AmbientPetals from './components/AmbientPetals';
@@ -10,15 +11,20 @@ import CoupleGallery from './components/CoupleGallery';
 import EventsTimeline from './components/EventsTimeline';
 import VenuesSection from './components/VenuesSection';
 import ClosingWreath from './components/ClosingWreath';
+import AdminPanel from './components/AdminPanel';
 
-export default function App() {
+function InvitationApp() {
+  const isAdminRoute =
+    typeof window !== 'undefined' &&
+    /^\/admin(\/|$)/.test(window.location.pathname);
+
   const [opened, setOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicAvailable, setMusicAvailable] = useState(false);
   const audioRef = useRef(null);
 
-  // Check silently if optional drop-in background music exists at /music/wedding.mp3
   useEffect(() => {
+    if (isAdminRoute) return;
     const audio = new Audio('/music/wedding.mp3');
     audio.loop = true;
     audio.volume = 0.35;
@@ -40,22 +46,21 @@ export default function App() {
       audio.removeEventListener('canplaythrough', onCanPlay);
       audio.removeEventListener('error', onError);
     };
-  }, []);
+  }, [isAdminRoute]);
 
-  // Lock scroll cleanly while envelope is sealed, and fully release both html & body on open (fixes Android Chrome scroll lock)
   useEffect(() => {
-    if (!opened) {
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-    } else {
+    if (isAdminRoute || opened) {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
+    } else {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
     }
     return () => {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
-  }, [opened]);
+  }, [opened, isAdminRoute]);
 
   const handleOpen = () => {
     setOpened(true);
@@ -80,12 +85,14 @@ export default function App() {
     }
   };
 
+  if (isAdminRoute) {
+    return <AdminPanel />;
+  }
+
   return (
     <MotionConfig reducedMotion="user">
-      {/* Tap-to-Open Embossed Maroon Envelope & Silk Curtain Reveal */}
       <EnvelopeGate isOpen={opened} onOpen={handleOpen} />
 
-      {/* Outer Desktop Royal Maroon Silk Backdrop */}
       <div className="relative min-h-[100dvh] w-full bg-[#2B0710] sm:py-6">
         <div
           aria-hidden="true"
@@ -96,10 +103,8 @@ export default function App() {
           }}
         />
 
-        {/* Ambient Floating Petals (lightweight GPU animation) */}
         {opened && <AmbientPetals />}
 
-        {/* Floating Scroll Progress + Music / Top Controls */}
         {opened && (
           <FloatingControls
             musicPlaying={musicPlaying}
@@ -108,7 +113,6 @@ export default function App() {
           />
         )}
 
-        {/* Mobile-First Luxury Invitation Canvas (overflow-x-clip prevents creating nested scroll container on Android) */}
         <main className="paper-ivory deckled-frame relative mx-auto w-full max-w-[460px] overflow-x-clip sm:rounded-[28px]">
           <GanpatiHero />
           <CoupleReveal />
@@ -120,5 +124,13 @@ export default function App() {
         </main>
       </div>
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <ImagesProvider>
+      <InvitationApp />
+    </ImagesProvider>
   );
 }

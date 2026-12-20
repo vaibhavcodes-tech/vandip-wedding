@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, Phone } from 'lucide-react';
-import floralCrown from '../assets/floral-crown.png';
+import { useWeddingImages } from '../context/ImagesContext';
 import { WEDDING } from '../data/weddingData';
 
 export default function VenuesSection() {
+  const { images } = useWeddingImages();
+  const floralCrown = images['floral-crown'];
   return (
     <section
       id="venues"

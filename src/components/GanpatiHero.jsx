@@ -1,8 +1,5 @@
 import { motion } from 'framer-motion';
-import templeArch from '../assets/temple-arch.jpg';
-import ganpatiImg from '../assets/ganpati.png';
-import floralCorner from '../assets/floral-corner.png';
-import floralCrown from '../assets/floral-crown.png';
+import { useWeddingImages } from '../context/ImagesContext';
 import { WEDDING } from '../data/weddingData';
 
 function HangingGoldBells() {
@@ -51,6 +48,12 @@ function HangingGoldBells() {
 }
 
 export default function GanpatiHero() {
+  const { images } = useWeddingImages();
+  const templeArch = images['temple-arch'];
+  const ganpatiImg = images.ganpati;
+  const floralCorner = images['floral-corner'];
+  const floralCrown = images['floral-crown'];
+
   return (
     /* Exact 9:16 lock guarantees text & artwork coordinates match temple-arch.jpg on EVERY phone & desktop */
     <section className="relative aspect-[9/16] w-full overflow-hidden text-center">

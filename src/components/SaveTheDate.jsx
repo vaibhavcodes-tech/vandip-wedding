@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import envelopeBg from '../assets/envelope-bg.jpg';
+import { useWeddingImages } from '../context/ImagesContext';
 import FloralCorners from './FloralCorners';
 import { WEDDING } from '../data/weddingData';
 
@@ -21,6 +21,8 @@ function computeTimeLeft() {
 }
 
 export default function SaveTheDate() {
+  const { images } = useWeddingImages();
+  const envelopeBg = images['envelope-bg'];
   const [timeLeft, setTimeLeft] = useState(computeTimeLeft);
 
   useEffect(() => {

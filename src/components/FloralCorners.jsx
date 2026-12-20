@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import floralCorner from '../assets/floral-corner.png';
+import { useWeddingImages } from '../context/ImagesContext';
 
 /**
  * Reusable transparent watercolor floral corner sprays.
@@ -10,6 +10,8 @@ export default function FloralCorners({
   size = 'w-32 sm:w-36',
   opacity = 0.9,
 }) {
+  const { images } = useWeddingImages();
+  const floralCorner = images['floral-corner'];
   const layout = {
     'top-left': { pos: 'top-0 left-0', flip: 'none', origin: 'top left' },
     'top-right': { pos: 'top-0 right-0', flip: 'scaleX(-1)', origin: 'top right' },
