@@ -127,210 +127,209 @@ function GoldChandelier() {
 
 export default function ClosingWreath() {
   return (
-    <section className="relative flex min-h-[92svh] flex-col items-center overflow-hidden bg-[#2B0710] text-center text-[#FAF6F0]">
-      {/* OPTION 1: Seamless Curved Velvet Arch Divider — peak hits y=4px, flush into #2B0710 with zero gap */}
-      <div className="relative z-30 -mt-px -mb-px w-full bg-[#FAF6F0] leading-none">
+    /* ONE single continuous velvet maroon stage — curtains & chandelier flow seamlessly behind the curved gold arch cap (zero seam!) */
+    <section className="relative -mt-px flex min-h-[92svh] flex-col items-center overflow-hidden bg-[#2B0710] text-center text-[#FAF6F0]">
+      {/* Warm Chandelier Candlelight Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 72% 46% at 50% 24%, rgba(232, 204, 130, 0.22) 0%, rgba(110, 26, 46, 0.28) 48%, transparent 80%)',
+        }}
+      />
+
+      {/* Draped Royal Maroon Silk Curtains (start cleanly at top-0 behind the curved arch cutout) */}
+      <svg
+        viewBox="0 0 460 820"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="curtainLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#1B0308" />
+            <stop offset="35%" stopColor="#4A0E1C" />
+            <stop offset="68%" stopColor="#631628" />
+            <stop offset="100%" stopColor="#26050D" />
+          </linearGradient>
+          <linearGradient id="curtainRight" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="#1B0308" />
+            <stop offset="35%" stopColor="#4A0E1C" />
+            <stop offset="68%" stopColor="#631628" />
+            <stop offset="100%" stopColor="#26050D" />
+          </linearGradient>
+        </defs>
+
+        {/* Left draped curtain swag & side fold */}
+        <path d="M0,0 L145,0 C122,126 78,210 0,275 Z" fill="url(#curtainLeft)" opacity="0.96" />
+        <path d="M145,0 C122,126 78,210 0,275" fill="none" stroke="#E8CC82" strokeWidth="1.2" opacity="0.55" />
+        <path d="M0,220 C64,290 58,480 0,760 L0,820 L38,820 C48,580 66,350 18,245 Z" fill="url(#curtainLeft)" opacity="0.88" />
+        <path d="M0,220 C64,290 58,480 0,760" fill="none" stroke="#C49A45" strokeWidth="0.9" opacity="0.4" />
+
+        {/* Right draped curtain swag & side fold */}
+        <path d="M460,0 L315,0 C338,126 382,210 460,275 Z" fill="url(#curtainRight)" opacity="0.96" />
+        <path d="M315,0 C338,126 382,210 460,275" fill="none" stroke="#E8CC82" strokeWidth="1.2" opacity="0.55" />
+        <path d="M460,220 C396,290 402,480 460,760 L460,820 L422,820 C412,580 394,350 442,245 Z" fill="url(#curtainRight)" opacity="0.88" />
+        <path d="M460,220 C396,290 402,480 460,760" fill="none" stroke="#C49A45" strokeWidth="0.9" opacity="0.4" />
+      </svg>
+
+      {/* Subtle Inner Antique Gold Palace Arch Outline (starts inside curtains, below arch cap) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-10 top-14 bottom-8 z-0 rounded-t-[200px] border border-[#C49A45]/35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-12 top-16 bottom-10 z-0 rounded-t-[190px] border border-[#E8CC82]/18"
+      />
+
+      {/* Blooming Burgundy, Ivory & Gold Floral Clusters Framing the Lower Arch */}
+      <motion.img
+        src={floralCorner}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 0.95, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 1.0 }}
+        className="pointer-events-none absolute bottom-0 left-0 z-20 w-36 -scale-y-100 select-none sm:w-44"
+      />
+      <motion.img
+        src={floralCorner}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 0.95, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 1.0, delay: 0.1 }}
+        className="pointer-events-none absolute right-0 bottom-0 z-20 w-36 -scale-x-100 -scale-y-100 select-none sm:w-44"
+      />
+
+      {/* SINGLE Curved Ivory Cutout Cap + Thin 1.5px Antique Gold Curve + Centered Peak Diamond */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 leading-none">
         <svg
-          viewBox="0 0 460 60"
+          viewBox="0 0 460 72"
           preserveAspectRatio="none"
-          className="block h-[54px] w-full sm:h-[60px]"
+          className="block h-[62px] w-full sm:h-[72px]"
           aria-hidden="true"
         >
           <defs>
             <linearGradient id="archGoldLine" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#9E7326" stopOpacity="0.45" />
+              <stop offset="0%" stopColor="#9E7326" stopOpacity="0.4" />
               <stop offset="30%" stopColor="#E8CC82" stopOpacity="0.95" />
               <stop offset="50%" stopColor="#FFF0BD" stopOpacity="1" />
               <stop offset="70%" stopColor="#E8CC82" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#9E7326" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#9E7326" stopOpacity="0.4" />
             </linearGradient>
           </defs>
-          {/* Peak of Q(230,-44) between 52..52 is y=(52-44)/2 = 4 */}
-          <path d="M0,60 L0,52 Q230,-44 460,52 L460,60 Z" fill="#2B0710" />
+          {/* Solid #FAF6F0 ivory cutout above the arch — hides curtain corners cleanly with ZERO seam line! */}
+          <path d="M0,0 L460,0 L460,64 Q230,-16 0,64 Z" fill="#FAF6F0" />
+          {/* Single crisp 1.7px metallic antique gold curve along the arch edge */}
           <path
-            d="M0,52 Q230,-44 460,52"
+            d="M0,64 Q230,-16 460,64"
             fill="none"
             stroke="url(#archGoldLine)"
             strokeWidth="1.7"
           />
         </svg>
 
-        {/* Gold diamond locked EXACTLY on the arch curve peak (y=4/60 = 6.7%) */}
+        {/* Gold diamond locked EXACTLY on the curve peak: y = (64 - 16)/2 = 24 → 24/72 = 33.3% */}
         <div
           aria-hidden="true"
-          className="absolute top-[7%] left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#FFF0BD] bg-[#C49A45] shadow-[0_0_12px_rgba(232,204,130,0.9)]"
+          className="absolute top-[33.3%] left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#FFF0BD] bg-[#C49A45] shadow-[0_0_12px_rgba(232,204,130,0.9)]"
         />
       </div>
 
-      {/* Inner Finale Stage — ALL curtains, arch lines & chandelier start cleanly INSIDE maroon (zero clipping line!) */}
-      <div className="relative flex w-full flex-1 flex-col items-center overflow-hidden bg-[#2B0710]">
-        {/* Warm Chandelier Candlelight Radial Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 72% 46% at 50% 22%, rgba(232, 204, 130, 0.22) 0%, rgba(110, 26, 46, 0.25) 45%, transparent 78%)',
-          }}
-        />
+      {/* Content Inside the Illuminated Palace Arch */}
+      <div className="relative z-20 flex flex-1 flex-col items-center justify-between px-10 pt-8 pb-20">
+        {/* Hanging Gold Crystal Chandelier descending straight down from the peak diamond */}
+        <GoldChandelier />
 
-        {/* Draped Royal Maroon Silk Curtains anchored cleanly to left & right edges */}
-        <svg
-          viewBox="0 0 460 760"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="curtainLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#1B0308" />
-              <stop offset="35%" stopColor="#4A0E1C" />
-              <stop offset="68%" stopColor="#631628" />
-              <stop offset="100%" stopColor="#26050D" />
-            </linearGradient>
-            <linearGradient id="curtainRight" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="#1B0308" />
-              <stop offset="35%" stopColor="#4A0E1C" />
-              <stop offset="68%" stopColor="#631628" />
-              <stop offset="100%" stopColor="#26050D" />
-            </linearGradient>
-          </defs>
+        {/* Central Union Typography (Ref Video 1 inspiration, English-only & matching colors) */}
+        <div className="my-4 flex flex-col items-center">
+          <div className="mb-4 flex items-center gap-2.5">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#E8CC82]/75" />
+            <span className="h-2 w-2 rotate-45 border border-[#E8CC82] bg-[#4A0E1C]" />
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#E8CC82]/75" />
+          </div>
 
-          {/* Left draped curtain swag descending gracefully from upper-left corner */}
-          <path d="M0,0 L120,0 C102,96 68,175 0,240 Z" fill="url(#curtainLeft)" opacity="0.96" />
-          <path d="M120,0 C102,96 68,175 0,240" fill="none" stroke="#E8CC82" strokeWidth="1.2" opacity="0.55" />
-          <path d="M0,185 C62,255 58,440 0,700 L0,760 L38,760 C48,540 66,315 18,210 Z" fill="url(#curtainLeft)" opacity="0.88" />
-          <path d="M0,185 C62,255 58,440 0,700" fill="none" stroke="#C49A45" strokeWidth="0.9" opacity="0.4" />
+          <motion.p
+            initial={{ opacity: 0, x: -34 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif-editorial text-[1.2rem] tracking-wide italic text-[#F5E6C8] sm:text-[1.32rem]"
+          >
+            Join us for the union
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, x: 34 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="font-serif-editorial mt-0.5 text-[1.2rem] tracking-wide italic text-[#F5E6C8] sm:text-[1.32rem]"
+          >
+            of two souls
+          </motion.p>
 
-          {/* Right draped curtain swag descending gracefully from upper-right corner */}
-          <path d="M460,0 L340,0 C358,96 392,175 460,240 Z" fill="url(#curtainRight)" opacity="0.96" />
-          <path d="M340,0 C358,96 392,175 460,240" fill="none" stroke="#E8CC82" strokeWidth="1.2" opacity="0.55" />
-          <path d="M460,185 C398,255 402,440 460,700 L460,760 L422,760 C412,540 394,315 442,210 Z" fill="url(#curtainRight)" opacity="0.88" />
-          <path d="M460,185 C398,255 402,440 460,700" fill="none" stroke="#C49A45" strokeWidth="0.9" opacity="0.4" />
-        </svg>
-
-        {/* Delicate Inner Antique Gold Palace Arch Outline (fully unclipped inside maroon stage) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 top-6 bottom-8 z-0 rounded-t-[200px] border border-[#C49A45]/35"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-12 top-8 bottom-10 z-0 rounded-t-[190px] border border-[#E8CC82]/18"
-        />
-
-        {/* Blooming Burgundy, Ivory & Gold Floral Clusters Framing the Lower Arch */}
-        <motion.img
-          src={floralCorner}
-          alt=""
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 0.95, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 1.0 }}
-          className="pointer-events-none absolute bottom-0 left-0 z-20 w-36 -scale-y-100 select-none sm:w-44"
-        />
-        <motion.img
-          src={floralCorner}
-          alt=""
-          aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 0.95, scale: 1 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 1.0, delay: 0.1 }}
-          className="pointer-events-none absolute right-0 bottom-0 z-20 w-36 -scale-x-100 -scale-y-100 select-none sm:w-44"
-        />
-
-        {/* Content Inside the Illuminated Palace Arch */}
-        <div className="relative z-20 flex flex-1 flex-col items-center justify-between px-10 pt-0 pb-20">
-          {/* Hanging Gold Crystal Chandelier descending straight down cleanly */}
-          <GoldChandelier />
-
-          {/* Central Union Typography (Ref Video 1 inspiration, English-only & matching colors) */}
-          <div className="my-4 flex flex-col items-center">
-            <div className="mb-4 flex items-center gap-2.5">
-              <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#E8CC82]/75" />
-              <span className="h-2 w-2 rotate-45 border border-[#E8CC82] bg-[#4A0E1C]" />
-              <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#E8CC82]/75" />
-            </div>
-
+          {/* Couple Names in Luminous Antique Gold Script */}
+          <div className="mt-5 flex flex-col items-center">
             <motion.p
-              initial={{ opacity: 0, x: -34 }}
+              initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif-editorial text-[1.2rem] tracking-wide italic text-[#F5E6C8] sm:text-[1.32rem]"
+              transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="font-script text-gold-gradient text-[2.95rem] leading-[1.35] sm:text-[3.3rem]"
             >
-              Join us for the union
+              {WEDDING.groom}
             </motion.p>
+            <motion.span
+              initial={{ opacity: 0, scale: 0.6 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.32 }}
+              className="font-serif-editorial -my-2 text-2xl italic text-[#E8CC82]/90"
+            >
+              &amp;
+            </motion.span>
             <motion.p
-              initial={{ opacity: 0, x: 34 }}
+              initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif-editorial mt-0.5 text-[1.2rem] tracking-wide italic text-[#F5E6C8] sm:text-[1.32rem]"
+              transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="font-script text-gold-gradient text-[2.95rem] leading-[1.35] sm:text-[3.3rem]"
             >
-              of two souls
-            </motion.p>
-
-            {/* Couple Names in Luminous Antique Gold Script */}
-            <div className="mt-5 flex flex-col items-center">
-              <motion.p
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="font-script text-gold-gradient text-[2.95rem] leading-[1.35] sm:text-[3.3rem]"
-              >
-                {WEDDING.groom}
-              </motion.p>
-              <motion.span
-                initial={{ opacity: 0, scale: 0.6 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, delay: 0.32 }}
-                className="font-serif-editorial -my-2 text-2xl italic text-[#E8CC82]/90"
-              >
-                &amp;
-              </motion.span>
-              <motion.p
-                initial={{ opacity: 0, x: 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="font-script text-gold-gradient text-[2.95rem] leading-[1.35] sm:text-[3.3rem]"
-              >
-                {WEDDING.bride}
-              </motion.p>
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: 0.52 }}
-              className="font-cinzel mt-4 text-[10.5px] tracking-[0.32em] uppercase text-[#E8CC82]"
-            >
-              01 &middot; February &middot; 2027
+              {WEDDING.bride}
             </motion.p>
           </div>
 
-          {/* Closing Blessing & Hashtag */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="max-w-[270px]"
+            transition={{ duration: 0.75, delay: 0.52 }}
+            className="font-cinzel mt-4 text-[10.5px] tracking-[0.32em] uppercase text-[#E8CC82]"
           >
-            <p className="font-serif-editorial text-[0.98rem] leading-relaxed italic text-[#F5E6C8]/85">
-              {WEDDING.invocations.closingBlessing}
-            </p>
-            <p className="font-cinzel mt-4 text-[9.5px] tracking-[0.3em] uppercase text-[#E8CC82]/75">
-              {WEDDING.hashtag}
-            </p>
-          </motion.div>
+            01 &middot; February &middot; 2027
+          </motion.p>
         </div>
+
+        {/* Closing Blessing & Hashtag */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="max-w-[270px]"
+        >
+          <p className="font-serif-editorial text-[0.98rem] leading-relaxed italic text-[#F5E6C8]/85">
+            {WEDDING.invocations.closingBlessing}
+          </p>
+          <p className="font-cinzel mt-4 text-[9.5px] tracking-[0.3em] uppercase text-[#E8CC82]/75">
+            {WEDDING.hashtag}
+          </p>
+        </motion.div>
       </div>
     </section>
   );
