@@ -219,13 +219,13 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? -18 : 0 }}
               transition={{ duration: 0.45 }}
             >
-              {/* Soft invisible radial darkening behind text so gold letters glow richly over embossed roses */}
+              {/* Wide, tall soft velvet darkening spanning from top edge past the date so ALL gold text glows crisply */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-4 left-1/2 h-56 w-72 -translate-x-1/2"
+                className="pointer-events-none absolute -top-8 left-1/2 h-[300px] w-[360px] -translate-x-1/2 sm:h-[330px] sm:w-[400px]"
                 style={{
                   background:
-                    'radial-gradient(ellipse at 50% 42%, rgba(22, 2, 8, 0.8) 0%, rgba(22, 2, 8, 0) 72%)',
+                    'radial-gradient(ellipse 58% 60% at 50% 46%, rgba(16, 2, 6, 0.9) 0%, rgba(18, 2, 7, 0.72) 52%, rgba(18, 2, 7, 0) 82%)',
                 }}
               />
 
