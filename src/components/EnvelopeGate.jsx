@@ -134,57 +134,56 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               </svg>
             </motion.div>
 
-            {/* Sacred Header Text — inverted-triangle layout shaped to fit the V-flap naturally */}
+            {/* Sacred Header Text — positioned cleanly in wide upper V-flap with gold names, WEDS & clear date */}
             <motion.div
-              className="pointer-events-none safe-top absolute inset-x-0 top-6 flex flex-col items-center px-10 text-center"
+              className="pointer-events-none safe-top absolute inset-x-0 top-3.5 flex flex-col items-center px-10 text-center sm:top-5"
               animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? -18 : 0 }}
               transition={{ duration: 0.45 }}
             >
-              {/* Soft invisible radial darkening behind text so letters read sharply over embossed roses */}
+              {/* Soft invisible radial darkening behind text so gold letters glow richly over embossed roses */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-6 left-1/2 h-56 w-72 -translate-x-1/2"
+                className="pointer-events-none absolute -top-4 left-1/2 h-56 w-72 -translate-x-1/2"
                 style={{
                   background:
-                    'radial-gradient(ellipse at 50% 42%, rgba(28, 4, 10, 0.58) 0%, rgba(28, 4, 10, 0) 70%)',
+                    'radial-gradient(ellipse at 50% 42%, rgba(28, 4, 10, 0.65) 0%, rgba(28, 4, 10, 0) 70%)',
                 }}
               />
 
-              <span className="font-cinzel relative text-[10px] font-medium tracking-[0.38em] uppercase text-[#F2D992] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+              <span className="font-cinzel relative text-[9.5px] font-medium tracking-[0.38em] uppercase text-[#FAF0D7]/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
                 Wedding Invitation
               </span>
 
-              <div className="relative mt-2.5 flex items-center gap-2.5">
+              <div className="relative mt-1.5 flex items-center gap-2">
                 <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#E8CC82]/80" />
                 <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
                 <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/80" />
               </div>
 
-              <div className="relative mt-2.5 flex flex-col items-center gap-0.5">
-                <p className="font-handwriting text-[2.6rem] tracking-[0.02em] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.85rem]">
+              <div className="relative mt-1 flex flex-col items-center">
+                <p className="font-handwriting text-gold-gradient text-[2.4rem] leading-[1.16] tracking-[0.02em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.7rem]">
                   {WEDDING.groom}
                 </p>
 
-                <div className="flex items-center gap-2.5">
+                <div className="my-0.5 flex items-center gap-2.5">
                   <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#E8CC82]/85" />
-                  <span className="font-serif-editorial text-[1.15rem] leading-none italic text-[#F5DF9F] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
-                    &amp;
+                  <span className="font-cinzel text-[9px] font-medium tracking-[0.34em] uppercase text-[#FAF0D7] drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+                    Weds
                   </span>
                   <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
                 </div>
 
-                <p className="font-handwriting text-[2.6rem] tracking-[0.02em] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.85rem]">
+                <p className="font-handwriting text-gold-gradient text-[2.4rem] leading-[1.16] tracking-[0.02em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.7rem]">
                   {WEDDING.bride}
                 </p>
               </div>
 
-              {/* Clean borderless editorial date (fits neatly inside V-flap) */}
-              <div className="relative mt-2.5 flex flex-col items-center gap-1">
+              {/* Clean compact date sitting high inside the wide V-flap with generous margin from both diagonal gold lines */}
+              <div className="relative mt-1.5 flex flex-col items-center gap-1">
                 <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
-                <p className="font-cinzel text-[9.5px] font-medium tracking-[0.3em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+                <p className="font-cinzel whitespace-nowrap text-[9.5px] font-medium tracking-[0.2em] uppercase text-[#FAF0D7] drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
                   01 &middot; Feb &middot; 2027
                 </p>
-                <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
               </div>
             </motion.div>
 
