@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import floralCorner from '../assets/floral-corner.png';
-import WaxSealCrest from './WaxSealCrest';
 import { WEDDING } from '../data/weddingData';
 
 function GoldChandelier() {
@@ -329,7 +328,7 @@ export default function ClosingWreath() {
         <VelvetCurtainSide side="left" isOpen={curtainsOpen} />
         <VelvetCurtainSide side="right" isOpen={curtainsOpen} />
 
-        {/* Closed Parda Touch Prompt (center glowing antique-gold seal button) */}
+        {/* Closed Parda Blinking Gold V & H Seal ONLY (no text prompt) */}
         <AnimatePresence>
           {!curtainsOpen && (
             <motion.div
@@ -338,32 +337,78 @@ export default function ClosingWreath() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.2 }}
               transition={{ duration: 0.45 }}
-              className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6"
+              className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
             >
-              {/* Soft royal velvet center medallion */}
               <motion.div
                 whileTap={{ scale: 0.92 }}
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut' }}
-                className="wax-seal flex h-24 w-24 items-center justify-center rounded-full border border-[#FFF0BD]/70 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
+                className="wax-seal animate-seal-breathe flex h-24 w-24 items-center justify-center rounded-full border border-[#FFF0BD]/75"
               >
-                <div className="wax-seal-inner flex h-[86%] w-[86%] items-center justify-center rounded-full border border-[#785212]/45">
-                  <WaxSealCrest className="h-16 w-16" />
+                <div className="wax-seal-inner flex h-[84%] w-[84%] items-center justify-center rounded-full border border-[#785212]/45">
+                  <span className="font-cinzel flex items-center justify-center gap-0.5 text-[1.1rem] leading-none font-semibold tracking-[0.06em] text-[#4A2D06] drop-shadow-[0_1px_0_rgba(255,244,204,0.65)]">
+                    <span>V</span>
+                    <span className="font-serif-editorial text-[1rem] italic font-normal opacity-90">
+                      &amp;
+                    </span>
+                    <span>H</span>
+                  </span>
                 </div>
               </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
+        {/* Subtle Replay / Close Curtains button once opened */}
+        <AnimatePresence>
+          {curtainsOpen && (
+            <motion.button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                spawnRipple(e);
+                setCurtainsOpen(false);
+              }}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 0.85, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.85 }}
+              transition={{ delay: 0.9, duration: 0.4 }}
+              whileTap={{ scale: 0.9 }}
+              title="Close curtains"
+              aria-label="Close curtains"
+              className="absolute top-12 right-5 z-30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/45 bg-[#2B0710]/70 text-[#F5DF9F] backdrop-blur-sm transition hover:bg-[#4A0E1C]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        {/* Animated Left & Right Sculpted Velvet Parda Curtains (tap to glide open!) */}
+        <VelvetCurtainSide side="left" isOpen={curtainsOpen} />
+        <VelvetCurtainSide side="right" isOpen={curtainsOpen} />
+
+        {/* Closed Parda Blinking Gold V & H Seal ONLY (no text prompt) */}
+        <AnimatePresence>
+          {!curtainsOpen && (
+            <motion.div
+              key="parda-prompt"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.2 }}
+              transition={{ duration: 0.45 }}
+              className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+            >
               <motion.div
-                animate={{ opacity: [0.78, 1, 0.78], y: [0, -3, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="mt-5 flex items-center gap-2.5"
+                whileTap={{ scale: 0.92 }}
+                className="wax-seal animate-seal-breathe flex h-24 w-24 items-center justify-center rounded-full border border-[#FFF0BD]/75"
               >
-                <span className="h-px w-7 bg-gradient-to-r from-transparent to-[#E8CC82]/85" />
-                <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
-                <span className="font-cinzel text-[10.5px] font-medium tracking-[0.32em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-                  Tap to Open Curtains
-                </span>
-                <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
-                <span className="h-px w-7 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
+                <div className="wax-seal-inner flex h-[84%] w-[84%] items-center justify-center rounded-full border border-[#785212]/45">
+                  <span className="font-cinzel flex items-center justify-center gap-0.5 text-[1.1rem] leading-none font-semibold tracking-[0.06em] text-[#4A2D06] drop-shadow-[0_1px_0_rgba(255,244,204,0.65)]">
+                    <span>V</span>
+                    <span className="font-serif-editorial text-[1rem] italic font-normal opacity-90">
+                      &amp;
+                    </span>
+                    <span>H</span>
+                  </span>
+                </div>
               </motion.div>
             </motion.div>
           )}
