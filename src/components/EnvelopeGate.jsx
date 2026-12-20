@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 import envelopeBg from '../assets/envelope-bg.jpg';
 import templeArch from '../assets/temple-arch.jpg';
 import { WEDDING } from '../data/weddingData';
@@ -221,28 +220,42 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               )}
             </div>
 
-            {/* Bottom Prompt CTA — luxury champagne-ivory satin badge matching wax seal & inner cards */}
+            {/* Bottom Prompt CTA — borderless editorial antique-gold style matching top header & date */}
             <motion.div
-              className="safe-bottom pointer-events-none absolute inset-x-0 bottom-9 flex flex-col items-center px-6 text-center"
+              className="safe-bottom pointer-events-none absolute inset-x-0 bottom-10 flex flex-col items-center px-8 text-center"
               animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? 16 : 0 }}
               transition={{ duration: 0.45 }}
             >
+              {/* Invisible soft velvet vignette so gold lettering reads crisply over embossed roses */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-6 left-1/2 h-28 w-72 -translate-x-1/2"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at 50% 50%, rgba(22, 3, 8, 0.68) 0%, rgba(22, 3, 8, 0) 72%)',
+                }}
+              />
+
               <motion.button
                 type="button"
                 onClick={handleTapOpen}
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-auto flex cursor-pointer items-center gap-2.5 rounded-full border border-[#E8CC82] bg-gradient-to-r from-[#F6EBD2] via-[#FFF9EC] to-[#F3E2BA] px-6 py-2.5 shadow-[0_10px_28px_rgba(12,1,5,0.5),inset_0_1px_0_rgba(255,255,255,0.85)] transition active:scale-95"
+                animate={{ opacity: [0.8, 1, 0.8], y: [0, -2.5, 0] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                className="pointer-events-auto relative flex cursor-pointer flex-col items-center gap-2 focus:outline-none active:scale-95"
               >
-                <Sparkles className="h-3 w-3 text-[#967028]" />
-                <span className="font-cinzel text-[10.5px] font-semibold tracking-[0.28em] uppercase text-[#4A0E1C]">
-                  Tap to Open
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#E8CC82]/80" />
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
+                  <span className="font-cinzel text-[11px] font-medium tracking-[0.34em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                    Tap to Open
+                  </span>
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
+                  <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/80" />
+                </div>
+                <span className="font-serif-editorial text-[13px] tracking-wide italic text-[#F8EBCE]/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                  Tap the wax seal above
                 </span>
-                <Sparkles className="h-3 w-3 text-[#967028]" />
               </motion.button>
-              <span className="font-serif-editorial mt-2 text-[12px] tracking-wide italic text-[#F5DF9F]/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
-                You are warmly invited
-              </span>
             </motion.div>
           </div>
         </motion.div>
