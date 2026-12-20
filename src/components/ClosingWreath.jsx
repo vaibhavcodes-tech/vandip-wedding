@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw } from 'lucide-react';
 import floralCorner from '../assets/floral-corner.png';
 import { WEDDING } from '../data/weddingData';
 
@@ -134,7 +133,7 @@ function VelvetCurtainSide({ side = 'left', isOpen }) {
       aria-hidden="true"
       initial={false}
       animate={{
-        x: isOpen ? '0%' : isLeft ? '66%' : '-66%',
+        x: isOpen ? (isLeft ? '-22%' : '22%') : isLeft ? '66%' : '-66%',
         scaleX: isOpen ? 1 : 1.18,
       }}
       transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
@@ -279,7 +278,7 @@ export default function ClosingWreath() {
       </svg>
 
       <section
-        onClick={!curtainsOpen ? handleCurtainTap : spawnRipple}
+        onClick={!curtainsOpen ? handleCurtainTap : undefined}
         className={`relative flex min-h-[92svh] flex-col items-center overflow-hidden bg-[#2B0710] text-center text-[#FAF6F0] ${
           !curtainsOpen ? 'cursor-pointer' : ''
         }`}
@@ -354,30 +353,6 @@ export default function ClosingWreath() {
                 </div>
               </motion.div>
             </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Subtle Replay / Close Curtains button once opened */}
-        <AnimatePresence>
-          {curtainsOpen && (
-            <motion.button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                spawnRipple(e);
-                setCurtainsOpen(false);
-              }}
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 0.85, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
-              transition={{ delay: 0.9, duration: 0.4 }}
-              whileTap={{ scale: 0.9 }}
-              title="Close curtains"
-              aria-label="Close curtains"
-              className="absolute top-12 right-5 z-30 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#E8CC82]/45 bg-[#2B0710]/70 text-[#F5DF9F] backdrop-blur-sm transition hover:bg-[#4A0E1C]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </motion.button>
           )}
         </AnimatePresence>
 
