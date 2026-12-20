@@ -5,6 +5,85 @@ import templeArch from '../assets/temple-arch.jpg';
 import WaxSealCrest from './WaxSealCrest';
 import { WEDDING } from '../data/weddingData';
 
+const GOLD_DUST = [
+  { left: '8%', top: '76%', size: 3.5, delay: 0, dur: 6.2 },
+  { left: '15%', top: '62%', size: 2.5, delay: 1.4, dur: 7.4 },
+  { left: '22%', top: '84%', size: 3, delay: 2.8, dur: 6.8 },
+  { left: '11%', top: '48%', size: 2.5, delay: 0.7, dur: 8.1 },
+  { left: '26%', top: '56%', size: 2, delay: 3.5, dur: 7.0 },
+  { left: '74%', top: '58%', size: 2.5, delay: 1.1, dur: 7.6 },
+  { left: '82%', top: '80%', size: 3.5, delay: 2.2, dur: 6.4 },
+  { left: '89%', top: '64%', size: 2.5, delay: 0.4, dur: 7.8 },
+  { left: '78%', top: '46%', size: 2, delay: 3.1, dur: 8.2 },
+  { left: '92%', top: '74%', size: 3, delay: 1.9, dur: 6.6 },
+];
+
+const TWINKLE_STARS = [
+  { left: '13%', top: '54%', size: 12, delay: 0.2, dur: 3.2 },
+  { left: '24%', top: '70%', size: 9, delay: 1.5, dur: 3.8 },
+  { left: '10%', top: '78%', size: 10, delay: 2.3, dur: 3.4 },
+  { left: '85%', top: '52%', size: 12, delay: 0.9, dur: 3.5 },
+  { left: '76%', top: '68%', size: 9, delay: 2.1, dur: 3.1 },
+  { left: '89%', top: '79%', size: 11, delay: 1.2, dur: 3.9 },
+];
+
+function EnvelopeGoldAtmosphere() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
+      {/* Gentle slow-rising golden dust particles along left & right sides */}
+      {GOLD_DUST.map((d, i) => (
+        <motion.span
+          key={`dust-${i}`}
+          className="absolute rounded-full"
+          style={{
+            left: d.left,
+            top: d.top,
+            width: `${d.size}px`,
+            height: `${d.size}px`,
+            background: 'radial-gradient(circle, #FFF5C8 0%, #E8C468 65%, transparent 100%)',
+            boxShadow: '0 0 8px rgba(245, 223, 159, 0.85)',
+          }}
+          animate={{
+            y: [0, -54, -84],
+            opacity: [0, 0.85, 0],
+            scale: [0.6, 1.15, 0.5],
+          }}
+          transition={{
+            duration: d.dur,
+            delay: d.delay,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        />
+      ))}
+
+      {/* Subtle twinkling 4-point antique-gold stars flanking the seal */}
+      {TWINKLE_STARS.map((s, i) => (
+        <motion.svg
+          key={`star-${i}`}
+          viewBox="0 0 24 24"
+          className="absolute text-[#F7E09E] drop-shadow-[0_0_6px_rgba(245,223,159,0.75)]"
+          style={{ left: s.left, top: s.top, width: `${s.size}px`, height: `${s.size}px` }}
+          fill="currentColor"
+          animate={{
+            opacity: [0.15, 0.95, 0.15],
+            scale: [0.65, 1.15, 0.65],
+            rotate: [0, 18, 0],
+          }}
+          transition={{
+            duration: s.dur,
+            delay: s.delay,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        >
+          <path d="M12 0C12.7 7.4 16.6 11.3 24 12C16.6 12.7 12.7 16.6 12 24C11.3 16.6 7.4 12.7 0 12C7.4 11.3 11.3 7.4 12 0Z" />
+        </motion.svg>
+      ))}
+    </div>
+  );
+}
+
 export default function EnvelopeGate({ isOpen, onOpen }) {
   const [stage, setStage] = useState('sealed'); // sealed -> opening -> done
 
@@ -186,6 +265,9 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 </p>
               </div>
             </motion.div>
+
+            {/* Soft Floating Gold Dust & Twinkling Stars along both sides (fades out on open) */}
+            {stage === 'sealed' && <EnvelopeGoldAtmosphere />}
 
             {/* CENTRAL 3D METALLIC GOLD WAX SEAL — EXACT CENTER (50%, 50%) */}
             <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center">

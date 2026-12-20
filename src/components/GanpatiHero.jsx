@@ -194,7 +194,7 @@ export default function GanpatiHero() {
             initial={{ opacity: 0, x: 26 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.85, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-1.5 text-[clamp(9px,2.4vw,11px)] leading-snug font-medium tracking-wide text-[#523639] drop-shadow-[0_1px_4px_rgba(255,250,240,0.92)]"
+            className="font-serif-editorial mt-2 text-[clamp(11px,3vw,13.5px)] leading-[1.38] font-medium italic text-[#5B202E] drop-shadow-[0_1px_4px_rgba(255,250,240,0.92)]"
           >
             {WEDDING.invocations.graceLine}
           </motion.p>
