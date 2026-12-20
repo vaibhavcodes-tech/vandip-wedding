@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Expand } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import FloralCorners from './FloralCorners';
 import heroArch from '../assets/couple/hero-arch.jpg';
 import gallery1 from '../assets/couple/gallery-1.jpg';
@@ -69,12 +69,32 @@ export default function CoupleGallery() {
                 loading="lazy"
                 className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-[#2B0710]/70 via-[#2B0710]/20 to-transparent p-4 pt-12">
-                <span className="font-serif-editorial text-[1.05rem] italic text-[#FAF6F0]">
+              {/* Soft subtle vintage vignette overlay along bottom so centered text pops cleanly */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%]"
+                style={{
+                  background:
+                    'linear-gradient(to top, rgba(30, 5, 11, 0.88) 0%, rgba(56, 12, 22, 0.54) 42%, rgba(74, 14, 28, 0.12) 76%, transparent 100%)',
+                }}
+              />
+              {/* Subtle blinking warm gold pulse indicator suggesting tap-to-open */}
+              <motion.span
+                aria-hidden="true"
+                animate={{ opacity: [0.35, 1, 0.35], scale: [0.85, 1.15, 0.85] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.35 }}
+                className="pointer-events-none absolute top-4 right-4 h-2 w-2 rounded-full bg-[#F7E09E] shadow-[0_0_10px_rgba(245,223,159,0.95)]"
+              />
+              <motion.div
+                animate={{ opacity: [0.82, 1, 0.82] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.3 }}
+                className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center justify-end px-4 pb-4 text-center"
+              >
+                <span className="mb-1.5 h-px w-8 bg-gradient-to-r from-transparent via-[#E8CC82]/85 to-transparent" />
+                <span className="font-serif-editorial text-[1.1rem] tracking-wide italic text-[#FFF4DC] drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
                   {photo.caption}
                 </span>
-                <Expand className="h-4 w-4 text-[#E8CC82]" />
-              </div>
+              </motion.div>
             </div>
           </motion.button>
         ))}
