@@ -125,6 +125,91 @@ function GoldChandelier() {
   );
 }
 
+function VelvetCurtainSide({ side = 'left' }) {
+  const isLeft = side === 'left';
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ x: isLeft ? '28%' : '-28%', opacity: 0.92 }}
+      whileInView={{ x: '0%', opacity: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 1.55, ease: [0.22, 1, 0.36, 1] }}
+      className={`pointer-events-none absolute inset-y-0 z-10 w-[42%] ${
+        isLeft ? 'left-0 origin-left' : 'right-0 origin-right'
+      }`}
+    >
+      {/* Multi-fold sculpted velvet parda drapery with beaded gold trim & hanging tassel */}
+      <svg
+        viewBox="0 0 210 820"
+        preserveAspectRatio="none"
+        className={`h-full w-full ${
+          isLeft
+            ? 'drop-shadow-[10px_0_24px_rgba(8,0,3,0.6)]'
+            : '-scale-x-100 drop-shadow-[10px_0_24px_rgba(8,0,3,0.6)]'
+        }`}
+      >
+        <defs>
+          <linearGradient id={`pardaBase-${side}`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#1A0308" />
+            <stop offset="28%" stopColor="#4A0E1C" />
+            <stop offset="52%" stopColor="#6F1B30" />
+            <stop offset="76%" stopColor="#3B0915" />
+            <stop offset="100%" stopColor="#1F040A" />
+          </linearGradient>
+          <linearGradient id={`pardaFold-${side}`} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#2A060F" stopOpacity="0.95" />
+            <stop offset="48%" stopColor="#7C2238" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="#23040C" stopOpacity="0.95" />
+          </linearGradient>
+          <linearGradient id={`tasselGold-${side}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#9E7326" />
+            <stop offset="50%" stopColor="#F5E2A6" />
+            <stop offset="100%" stopColor="#A67C2E" />
+          </linearGradient>
+        </defs>
+
+        {/* Back main curtain panel */}
+        <path d="M0,0 L195,0 C172,150 112,265 44,365 C84,485 78,660 52,820 L0,820 Z" fill={`url(#pardaBase-${side})`} />
+
+        {/* Draped fold #1 (upper billowing swag) */}
+        <path d="M0,0 L158,0 C138,118 96,210 38,310 L0,335 Z" fill={`url(#pardaFold-${side})`} />
+        <path d="M158,0 C138,118 96,210 38,310" stroke="#000" strokeOpacity="0.35" strokeWidth="5" fill="none" />
+
+        {/* Draped fold #2 (deep middle pleat) */}
+        <path d="M0,0 L118,0 C102,102 68,185 26,280 L0,295 Z" fill={`url(#pardaBase-${side})`} opacity="0.92" />
+        <path d="M0,0 L74,0 C66,85 42,165 14,250 L0,262 Z" fill={`url(#pardaFold-${side})`} opacity="0.82" />
+
+        {/* Lower flowing vertical pleats below tieback */}
+        <path d="M0,330 C32,350 42,360 44,365 C74,495 66,665 36,820 L0,820 Z" fill={`url(#pardaFold-${side})`} />
+        <path d="M0,340 C26,358 34,365 34,368 C52,510 42,670 18,820 L0,820 Z" fill={`url(#pardaBase-${side})`} opacity="0.9" />
+
+        {/* Beaded antique-gold braided inner trim along entire parda edge */}
+        <path
+          d="M195,0 C172,150 112,265 44,365 C84,485 78,660 52,820"
+          fill="none"
+          stroke={`url(#tasselGold-${side})`}
+          strokeWidth="2.4"
+        />
+        <path
+          d="M190,0 C167,148 108,262 40,362 C79,482 73,658 47,820"
+          fill="none"
+          stroke="#FFF1C4"
+          strokeWidth="1"
+          strokeDasharray="2 5"
+          opacity="0.8"
+        />
+
+        {/* Golden cord tieback + hanging silk tassel */}
+        <path d="M0,342 Q26,360 46,362" stroke={`url(#tasselGold-${side})`} strokeWidth="4.5" strokeLinecap="round" fill="none" />
+        <circle cx="44" cy="364" r="6" fill={`url(#tasselGold-${side})`} />
+        <line x1="44" y1="368" x2="44" y2="394" stroke={`url(#tasselGold-${side})`} strokeWidth="2.4" />
+        <path d="M36,416 Q44,392 52,416 Z" fill={`url(#tasselGold-${side})`} />
+        <path d="M34,416 L54,416 L56,456 Q44,462 32,456 Z" fill="#C49A45" opacity="0.9" />
+      </svg>
+    </motion.div>
+  );
+}
+
 export default function ClosingWreath() {
   return (
     /* ONE single continuous velvet maroon stage — curtains & chandelier flow seamlessly behind the curved gold arch cap (zero seam!) */
@@ -135,44 +220,13 @@ export default function ClosingWreath() {
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            'radial-gradient(ellipse 72% 46% at 50% 24%, rgba(232, 204, 130, 0.22) 0%, rgba(110, 26, 46, 0.28) 48%, transparent 80%)',
+            'radial-gradient(ellipse 72% 46% at 50% 24%, rgba(232, 204, 130, 0.25) 0%, rgba(110, 26, 46, 0.28) 48%, transparent 80%)',
         }}
       />
 
-      {/* Draped Royal Maroon Silk Curtains (start cleanly at top-0 behind the curved arch cutout) */}
-      <svg
-        viewBox="0 0 460 820"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="curtainLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#1B0308" />
-            <stop offset="35%" stopColor="#4A0E1C" />
-            <stop offset="68%" stopColor="#631628" />
-            <stop offset="100%" stopColor="#26050D" />
-          </linearGradient>
-          <linearGradient id="curtainRight" x1="100%" y1="0%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#1B0308" />
-            <stop offset="35%" stopColor="#4A0E1C" />
-            <stop offset="68%" stopColor="#631628" />
-            <stop offset="100%" stopColor="#26050D" />
-          </linearGradient>
-        </defs>
-
-        {/* Left draped curtain swag & side fold */}
-        <path d="M0,0 L145,0 C122,126 78,210 0,275 Z" fill="url(#curtainLeft)" opacity="0.96" />
-        <path d="M145,0 C122,126 78,210 0,275" fill="none" stroke="#E8CC82" strokeWidth="1.2" opacity="0.55" />
-        <path d="M0,220 C64,290 58,480 0,760 L0,820 L38,820 C48,580 66,350 18,245 Z" fill="url(#curtainLeft)" opacity="0.88" />
-        <path d="M0,220 C64,290 58,480 0,760" fill="none" stroke="#C49A45" strokeWidth="0.9" opacity="0.4" />
-
-        {/* Right draped curtain swag & side fold */}
-        <path d="M460,0 L315,0 C338,126 382,210 460,275 Z" fill="url(#curtainRight)" opacity="0.96" />
-        <path d="M315,0 C338,126 382,210 460,275" fill="none" stroke="#E8CC82" strokeWidth="1.2" opacity="0.55" />
-        <path d="M460,220 C396,290 402,480 460,760 L460,820 L422,820 C412,580 394,350 442,245 Z" fill="url(#curtainRight)" opacity="0.88" />
-        <path d="M460,220 C396,290 402,480 460,760" fill="none" stroke="#C49A45" strokeWidth="0.9" opacity="0.4" />
-      </svg>
+      {/* Animated Left & Right Sculpted Velvet Parda Curtains (part smoothly open as you scroll in!) */}
+      <VelvetCurtainSide side="left" />
+      <VelvetCurtainSide side="right" />
 
       {/* Subtle Inner Antique Gold Palace Arch Outline (starts inside curtains, below arch cap) */}
       <div

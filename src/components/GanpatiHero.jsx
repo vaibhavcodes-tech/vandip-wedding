@@ -2,17 +2,49 @@ import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import templeArch from '../assets/temple-arch.jpg';
 import ganpatiImg from '../assets/ganpati.png';
+import floralCorner from '../assets/floral-corner.png';
 import { WEDDING } from '../data/weddingData';
 
 export default function GanpatiHero() {
   return (
     /* Exact 9:16 lock guarantees text & artwork coordinates match temple-arch.jpg on EVERY phone & desktop */
     <section className="relative aspect-[9/16] w-full overflow-hidden text-center">
-      {/* Full Royal Carved Temple Archway with Climbing Flowers, Sunbeams & Heart Swans */}
+      {/* Full Royal Carved Temple Archway — gently color-graded warmer to match Ivory + Champagne Gold + Maroon theme */}
       <img
         src={templeArch}
         alt="Carved royal temple archway with blooming flowers and white swans"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
+        style={{ filter: 'sepia(0.14) saturate(1.1) contrast(1.04) brightness(0.99)' }}
+      />
+
+      {/* Subtle royal maroon-rose corner tint so peach flowers & misty pond harmonize with #4A0E1C palette */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mix-blend-multiply"
+        style={{
+          background:
+            'radial-gradient(ellipse 76% 68% at 50% 48%, transparent 56%, rgba(92, 24, 42, 0.16) 100%)',
+        }}
+      />
+
+      {/* Matching deep burgundy & antique gold rose clusters anchoring the outer top corners */}
+      <motion.img
+        src={floralCorner}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 0.92, scale: 1 }}
+        transition={{ duration: 0.95, delay: 0.25 }}
+        className="pointer-events-none absolute top-0 left-0 z-[5] w-24 select-none sm:w-28"
+      />
+      <motion.img
+        src={floralCorner}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 0.92, scale: 1 }}
+        transition={{ duration: 0.95, delay: 0.35 }}
+        className="pointer-events-none absolute top-0 right-0 z-[5] w-24 -scale-x-100 select-none sm:w-28"
       />
 
       {/* Soft Luminous Center Feather strictly inside the arch */}
