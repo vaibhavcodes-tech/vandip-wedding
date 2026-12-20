@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import heroArch from '../assets/couple/hero-arch.jpg';
+import floralCrown from '../assets/floral-crown.png';
 import FloralCorners from './FloralCorners';
 import { WEDDING } from '../data/weddingData';
 
@@ -26,9 +27,21 @@ export default function CoupleReveal() {
   const imageY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
-    <section className="relative -mt-px flex flex-col items-center overflow-hidden px-6 pt-20 pb-16 text-center">
-      {/* Lush Burgundy, Ivory & Gold Floral Corner Vines blooming seamlessly beneath the misty pond */}
-      <FloralCorners positions={['top-left', 'top-right']} size="w-32 sm:w-36" opacity="opacity-90" />
+    <section className="relative -mt-6 flex flex-col items-center overflow-visible bg-gradient-to-b from-transparent via-[#FAF6F0]/80 to-[#FAF6F0] px-6 pt-12 pb-16 text-center">
+      {/* Continuous blooming botanical garland bridging Slide 1 swan pond into Slide 2 smoothly */}
+      <motion.img
+        src={floralCrown}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 12, scale: 0.94 }}
+        whileInView={{ opacity: 0.96, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none relative z-20 -mt-10 mb-5 w-[270px] select-none drop-shadow-[0_6px_16px_rgba(74,14,28,0.1)] sm:w-[300px]"
+      />
+
+      {/* Lush Burgundy, Ivory & Gold Floral Corner Vines blooming beneath */}
+      <FloralCorners positions={['bottom-left', 'bottom-right']} size="w-28 sm:w-32" opacity="opacity-75" />
       {/* Editorial Header (slides in from opposite sides) */}
       <div className="flex flex-col items-center">
         <motion.p
