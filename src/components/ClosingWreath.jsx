@@ -388,7 +388,7 @@ export default function ClosingWreath() {
         <motion.div
           animate={{ opacity: curtainsOpen ? 1 : 0, scale: curtainsOpen ? 1 : 0.96 }}
           transition={{ duration: 0.9, delay: curtainsOpen ? 0.35 : 0, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-[15] flex flex-1 flex-col items-center justify-between px-10 pt-4 pb-20"
+          className="relative z-[15] flex flex-1 flex-col items-center justify-between px-12 pt-4 pb-20 sm:px-14"
         >
           {/* Hanging Gold Crystal Chandelier descending straight down from the peak diamond */}
           <GoldChandelier />
@@ -450,16 +450,16 @@ export default function ClosingWreath() {
             </motion.p>
           </div>
 
-          {/* Closing Blessing & Hashtag */}
+          {/* Closing Blessing & Hashtag — compact safe width so zero letters touch curtain trim on any phone */}
           <motion.div
             animate={{ opacity: curtainsOpen ? 1 : 0, y: curtainsOpen ? 0 : 14 }}
             transition={{ duration: 0.8, delay: curtainsOpen ? 0.9 : 0 }}
-            className="max-w-[270px]"
+            className="mx-auto max-w-[224px] px-2 sm:max-w-[258px]"
           >
-            <p className="font-serif-editorial text-[0.98rem] leading-relaxed italic text-[#F5E6C8]/85">
+            <p className="font-serif-editorial text-[0.94rem] leading-[1.58] italic text-[#F5E6C8]/90 sm:text-[1rem]">
               {WEDDING.invocations.closingBlessing}
             </p>
-            <p className="font-cinzel mt-4 text-[9.5px] tracking-[0.3em] uppercase text-[#E8CC82]/75">
+            <p className="font-cinzel mt-4 text-[9px] tracking-[0.28em] uppercase text-[#E8CC82]/80 sm:text-[9.5px]">
               {WEDDING.hashtag}
             </p>
           </motion.div>
