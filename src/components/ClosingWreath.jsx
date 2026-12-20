@@ -425,13 +425,17 @@ export default function ClosingWreath() {
               >
                 {WEDDING.groom}
               </motion.p>
-              <motion.span
-                animate={{ opacity: curtainsOpen ? 1 : 0, scale: curtainsOpen ? 1 : 0.6 }}
+              <motion.div
+                animate={{ opacity: curtainsOpen ? 1 : 0, scale: curtainsOpen ? 1 : 0.7 }}
                 transition={{ duration: 0.7, delay: curtainsOpen ? 0.82 : 0 }}
-                className="font-serif-editorial -my-2 text-2xl italic text-[#E8CC82]/90"
+                className="my-0.5 flex items-center gap-3"
               >
-                &amp;
-              </motion.span>
+                <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#E8CC82]/85" />
+                <span className="font-cinzel text-gold-shimmer text-[10.5px] font-semibold tracking-[0.34em] uppercase">
+                  Weds
+                </span>
+                <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
+              </motion.div>
               <motion.p
                 animate={{ opacity: curtainsOpen ? 1 : 0, x: curtainsOpen ? 0 : 40 }}
                 transition={{ duration: 0.9, delay: curtainsOpen ? 0.9 : 0, ease: [0.22, 1, 0.36, 1] }}
