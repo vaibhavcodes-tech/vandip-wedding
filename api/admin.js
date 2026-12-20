@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { del, put } from '@vercel/blob';
+import { del, list, put } from '@vercel/blob';
 import { readImageManifest } from './images.js';
 
 const MANIFEST_PATH = 'wedding-config/images.json';
@@ -84,10 +84,10 @@ export default async function handler(req, res) {
     const buffer = Buffer.from(base64Content, 'base64');
     const filename = `wedding-images/${slotId}-${Date.now()}.${slot.ext}`;
 
-    // Read current manifest so we can clean up previous uploaded file for this slot
     const current = await readImageManifest();
     const previousUrl = current[slotId];
 
+    // Upload the new image first (so the live slot never breaks if upload fails)
     const uploaded = await put(filename, buffer, {
       access: 'public',
       contentType: slot.contentType,
@@ -103,9 +103,20 @@ export default async function handler(req, res) {
       addRandomSuffix: false,
     });
 
-    // Best-effort cleanup of replaced blob
-    if (previousUrl && previousUrl !== uploaded.url) {
-      del(previousUrl).catch(() => {});
+    // AWAIT full cleanup of ALL old blobs for this slot so Vercel doesn't freeze before deletion finishes
+    try {
+      const { blobs } = await list({ prefix: `wedding-images/${slotId}-` });
+      const urlsToDelete = new Set(
+        blobs.map((b) => b.url).filter((url) => url && url !== uploaded.url)
+      );
+      if (previousUrl && previousUrl !== uploaded.url) {
+        urlsToDelete.add(previousUrl);
+      }
+      if (urlsToDelete.size > 0) {
+        await del([...urlsToDelete]);
+      }
+    } catch {
+      // Non-fatal — new image is already live
     }
 
     return res.status(200).json({ ok: true, url: uploaded.url, images: updated });
@@ -124,8 +135,16 @@ export default async function handler(req, res) {
       addRandomSuffix: false,
     });
 
-    if (previousUrl) {
-      del(previousUrl).catch(() => {});
+    // AWAIT deletion of all uploaded blobs for this slot to free storage immediately
+    try {
+      const { blobs } = await list({ prefix: `wedding-images/${slotId}-` });
+      const urlsToDelete = new Set(blobs.map((b) => b.url).filter(Boolean));
+      if (previousUrl) urlsToDelete.add(previousUrl);
+      if (urlsToDelete.size > 0) {
+        await del([...urlsToDelete]);
+      }
+    } catch {
+      // Non-fatal
     }
 
     return res.status(200).json({ ok: true, images: updated });
