@@ -252,9 +252,6 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
                   <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/80" />
                 </div>
-                <span className="font-serif-editorial text-[13px] tracking-wide italic text-[#F8EBCE]/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
-                  Tap the wax seal above
-                </span>
               </motion.button>
             </motion.div>
           </div>
