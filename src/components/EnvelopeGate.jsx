@@ -213,34 +213,24 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               </svg>
             </motion.div>
 
-            {/* Sacred Header Text — positioned cleanly in wide upper V-flap with gold names, WEDS & clear date */}
+            {/* Minimal Header — Vandip WEDS Hiral ONLY, cleanly centered inside wide V-flap */}
             <motion.div
-              className="pointer-events-none safe-top absolute inset-x-0 top-3.5 flex flex-col items-center px-10 text-center sm:top-5"
+              className="pointer-events-none safe-top absolute inset-x-0 top-7 flex flex-col items-center px-10 text-center sm:top-9"
               animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? -18 : 0 }}
               transition={{ duration: 0.45 }}
             >
-              {/* Wide, tall soft velvet darkening spanning from top edge past the date so ALL gold text glows crisply */}
+              {/* Soft subtle velvet backing pulled back tightly behind names only */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-8 left-1/2 h-[300px] w-[360px] -translate-x-1/2 sm:h-[330px] sm:w-[400px]"
+                className="pointer-events-none absolute -top-2 left-1/2 h-44 w-64 -translate-x-1/2"
                 style={{
                   background:
-                    'radial-gradient(ellipse 58% 60% at 50% 46%, rgba(16, 2, 6, 0.9) 0%, rgba(18, 2, 7, 0.72) 52%, rgba(18, 2, 7, 0) 82%)',
+                    'radial-gradient(ellipse at 50% 50%, rgba(22, 2, 8, 0.72) 0%, rgba(22, 2, 8, 0) 72%)',
                 }}
               />
 
-              <span className="font-cinzel text-gold-shimmer relative text-[10px] font-semibold tracking-[0.34em] uppercase sm:text-[10.5px]">
-                Wedding Invitation
-              </span>
-
-              <div className="relative mt-1.5 flex items-center gap-2">
-                <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#E8CC82]/80" />
-                <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
-                <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/80" />
-              </div>
-
-              <div className="relative mt-1 flex flex-col items-center">
-                <p className="font-handwriting text-gold-gradient text-[2.4rem] leading-[1.16] tracking-[0.02em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.7rem]">
+              <div className="relative flex flex-col items-center">
+                <p className="font-handwriting text-gold-gradient text-[2.65rem] leading-[1.18] tracking-[0.02em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.95rem]">
                   {WEDDING.groom}
                 </p>
 
@@ -252,16 +242,8 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                   <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
                 </div>
 
-                <p className="font-handwriting text-gold-gradient text-[2.4rem] leading-[1.16] tracking-[0.02em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.7rem]">
+                <p className="font-handwriting text-gold-gradient text-[2.65rem] leading-[1.18] tracking-[0.02em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.95rem]">
                   {WEDDING.bride}
-                </p>
-              </div>
-
-              {/* Clean compact date sitting high inside the wide V-flap with generous margin from both diagonal gold lines */}
-              <div className="relative mt-1.5 flex flex-col items-center gap-1">
-                <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
-                <p className="font-cinzel text-gold-shimmer whitespace-nowrap text-[10.5px] font-semibold tracking-[0.2em] uppercase">
-                  01 &middot; Feb &middot; 2027
                 </p>
               </div>
             </motion.div>
