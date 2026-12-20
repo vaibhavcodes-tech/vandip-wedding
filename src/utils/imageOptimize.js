@@ -1,7 +1,8 @@
 /**
- * Client-side image compressor & format matcher.
- * - Preserves PNG transparency for Ganpati & floral artwork.
- * - Converts JPEG targets cleanly to compressed JPEG so mobile loads stay fast.
+ * Mobile-safe client-side image compressor & format matcher.
+ * - Uses createImageBitmap with EXIF orientation when supported (iPhone & Android portraits stay upright).
+ * - Avoids duplicating multi-MB phone photos into FileReader base64 strings.
+ * - Preserves PNG transparency when mimeType is 'image/png'.
  */
 export function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
@@ -9,54 +10,88 @@ export function formatBytes(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-export function optimizeImageFile(file, { mimeType, maxDimension = 1280, quality = 0.86 }) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Could not read the selected image file.'));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error('Unsupported or corrupted image file.'));
-      img.onload = () => {
-        let { width, height } = img;
-        if (Math.max(width, height) > maxDimension) {
-          const ratio = maxDimension / Math.max(width, height);
-          width = Math.round(width * ratio);
-          height = Math.round(height * ratio);
-        }
-
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-
-        if (mimeType === 'image/jpeg') {
-          ctx.fillStyle = '#FAF6F0';
-          ctx.fillRect(0, 0, width, height);
-        } else {
-          ctx.clearRect(0, 0, width, height);
-        }
-
-        ctx.drawImage(img, 0, 0, width, height);
-
-        const dataUrl =
-          mimeType === 'image/png'
-            ? canvas.toDataURL('image/png')
-            : canvas.toDataURL('image/jpeg', quality);
-
-        const base64Content = dataUrl.split(',')[1];
-        const approxBytes = Math.round((base64Content.length * 3) / 4);
-
-        resolve({
-          dataUrl,
-          base64Content,
-          width,
-          height,
-          originalBytes: file.size,
-          optimizedBytes: approxBytes,
-        });
+async function loadDrawableImage(file) {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      return {
+        source: bitmap,
+        width: bitmap.width,
+        height: bitmap.height,
+        cleanup: () => bitmap.close?.(),
       };
-      img.src = reader.result;
+    } catch {
+      // Fall through to <img> decoding
+    }
+  }
+
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      resolve({
+        source: img,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        cleanup: () => URL.revokeObjectURL(objectUrl),
+      });
     };
-    reader.readAsDataURL(file);
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Could not open this photo. Please choose a JPG, PNG, or WebP image.'));
+    };
+    img.src = objectUrl;
   });
+}
+
+export async function optimizeImageFile(file, { mimeType, maxDimension = 1200, quality = 0.86 }) {
+  const loaded = await loadDrawableImage(file);
+  const canvas = document.createElement('canvas');
+
+  try {
+    let { width, height } = loaded;
+    if (Math.max(width, height) > maxDimension) {
+      const ratio = maxDimension / Math.max(width, height);
+      width = Math.round(width * ratio);
+      height = Math.round(height * ratio);
+    }
+
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      throw new Error('Could not prepare image on this device.');
+    }
+
+    if (mimeType === 'image/jpeg') {
+      ctx.fillStyle = '#FAF6F0';
+      ctx.fillRect(0, 0, width, height);
+    } else {
+      ctx.clearRect(0, 0, width, height);
+    }
+
+    ctx.drawImage(loaded.source, 0, 0, width, height);
+
+    const dataUrl =
+      mimeType === 'image/png'
+        ? canvas.toDataURL('image/png')
+        : canvas.toDataURL('image/jpeg', quality);
+
+    const base64Content = dataUrl.split(',')[1];
+    const approxBytes = Math.round((base64Content.length * 3) / 4);
+
+    return {
+      dataUrl,
+      base64Content,
+      width,
+      height,
+      originalBytes: file.size,
+      optimizedBytes: approxBytes,
+    };
+  } finally {
+    loaded.cleanup();
+    // Free mobile Safari/Android canvas memory immediately
+    canvas.width = 0;
+    canvas.height = 0;
+  }
 }

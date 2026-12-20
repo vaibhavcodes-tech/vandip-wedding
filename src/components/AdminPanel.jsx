@@ -19,6 +19,23 @@ import { formatBytes, optimizeImageFile } from '../utils/imageOptimize';
 
 const SESSION_KEY = 'vh_admin_password';
 
+function readSavedPassword() {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function savePassword(value) {
+  try {
+    if (value) sessionStorage.setItem(SESSION_KEY, value);
+    else sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Ignore storage errors (e.g. restricted private browsing)
+  }
+}
+
 const SECTIONS = [
   {
     group: 'Couple Photos',
@@ -83,6 +100,7 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
   const [pending, setPending] = useState(null);
   const [status, setStatus] = useState('idle'); // idle | optimizing | uploading | resetting | success | error
   const [msg, setMsg] = useState('');
+  const inputId = `upload-${item.id}`;
 
   const handleFileChange = async (e) => {
     const file = e.target.files?.[0];
@@ -119,7 +137,7 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
       await onChanged();
       setPending(null);
       setStatus('success');
-      setMsg('Updated live! Guests see it immediately.');
+      setMsg('Updated live!');
       setTimeout(() => setStatus('idle'), 4500);
     } catch (err) {
       setMsg(err.message || 'Upload failed.');
@@ -138,7 +156,7 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
       });
       await onChanged();
       setStatus('success');
-      setMsg('Restored original default image.');
+      setMsg('Restored default photo.');
       setTimeout(() => setStatus('idle'), 3500);
     } catch (err) {
       setMsg(err.message || 'Could not reset image.');
@@ -149,37 +167,38 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
   const previewSrc = pending?.dataUrl || currentSrc || DEFAULT_IMAGES[item.id];
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-[#C49A45]/35 bg-[#FAF6F0] shadow-[0_8px_24px_rgba(43,7,16,0.12)]">
-      {/* Image Preview */}
-      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border-b border-[#C49A45]/25 bg-[#EFE6DA]">
+    <div className="flex flex-col overflow-hidden rounded-2xl border border-[#C49A45]/35 bg-[#FAF6F0] shadow-[0_8px_24px_rgba(43,7,16,0.14)]">
+      {/* Portrait-friendly preview */}
+      <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden border-b border-[#C49A45]/25 bg-[#EFE6DA]">
         <img
           src={previewSrc}
           alt={item.label}
           className="h-full w-full object-cover object-top"
+          draggable={false}
         />
         {pending ? (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-[#4A0E1C] px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase text-[#F7E09E] shadow">
+          <span className="absolute top-3 left-3 rounded-full bg-[#4A0E1C] px-2.5 py-1 text-[10px] font-semibold tracking-wider uppercase text-[#F7E09E] shadow">
             New Preview
           </span>
         ) : isCustom ? (
-          <span className="absolute top-2.5 left-2.5 rounded-full bg-emerald-800 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-white shadow">
+          <span className="absolute top-3 left-3 rounded-full bg-emerald-800 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase text-white shadow">
             Custom
           </span>
         ) : null}
-        <span className="absolute right-2.5 bottom-2.5 rounded-full bg-[#2B0710]/75 px-2.5 py-0.5 text-[10px] font-medium text-[#FAF6F0] backdrop-blur-sm">
+        <span className="absolute right-3 bottom-3 rounded-full bg-[#2B0710]/75 px-2.5 py-0.5 text-[10px] font-medium text-[#FAF6F0] backdrop-blur-sm">
           {item.ratio}
         </span>
       </div>
 
-      {/* Info & Buttons */}
+      {/* Info & Mobile Touch Buttons */}
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
-          <h3 className="font-serif-editorial text-[1.18rem] leading-snug font-semibold text-[#4A0E1C]">
+          <h3 className="font-serif-editorial text-[1.15rem] leading-snug font-semibold text-[#4A0E1C] break-words sm:text-[1.2rem]">
             {item.label}
           </h3>
 
           {pending && (
-            <p className="mt-2 rounded-lg border border-[#C49A45]/30 bg-[#F2E9DC] px-2.5 py-1.5 text-[11px] text-[#4A0E1C]">
+            <p className="mt-2 rounded-lg border border-[#C49A45]/30 bg-[#F2E9DC] px-2.5 py-1.5 text-[11.5px] text-[#4A0E1C]">
               Ready: <strong>{pending.width}&times;{pending.height}</strong> &bull;{' '}
               {formatBytes(pending.originalBytes)} &rarr;{' '}
               <strong>{formatBytes(pending.optimizedBytes)}</strong>
@@ -187,41 +206,45 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
           )}
 
           {status === 'success' && (
-            <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-emerald-700/25 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-medium text-emerald-800">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+            <div className="mt-2 flex items-center gap-1.5 rounded-lg border border-emerald-700/25 bg-emerald-50 px-2.5 py-2 text-[12px] font-medium text-emerald-800">
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
               <span>{msg}</span>
             </div>
           )}
 
           {status === 'error' && msg && (
-            <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-red-700/25 bg-red-50 px-2.5 py-1.5 text-[11px] text-red-800">
-              <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-red-700/25 bg-red-50 px-2.5 py-2 text-[12px] text-red-800 break-words">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{msg}</span>
             </div>
           )}
         </div>
 
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-4 flex items-center gap-2.5">
           {!pending ? (
             <>
-              <label className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#4A0E1C] px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#FAF6F0] transition hover:bg-[#611526] active:scale-[0.98]">
+              <input
+                id={inputId}
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                className="pointer-events-none absolute h-0 w-0 opacity-0"
+              />
+              <label
+                htmlFor={inputId}
+                className="flex min-h-[44px] flex-1 cursor-pointer touch-manipulation select-none items-center justify-center gap-2 rounded-full bg-[#4A0E1C] px-4 py-2.5 text-[11.5px] font-semibold tracking-[0.15em] uppercase text-[#FAF6F0] transition hover:bg-[#611526] active:bg-[#3A0A16]"
+              >
                 {status === 'optimizing' ? (
                   <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E8CC82]" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#E8CC82]" />
                     <span>Preparing...</span>
                   </>
                 ) : (
                   <>
-                    <ImagePlus className="h-3.5 w-3.5 text-[#E8CC82]" />
+                    <ImagePlus className="h-4 w-4 text-[#E8CC82]" />
                     <span>Change Image</span>
                   </>
                 )}
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                  className="sr-only"
-                />
               </label>
 
               {isCustom && (
@@ -231,12 +254,12 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
                   onClick={handleReset}
                   title="Restore default image"
                   aria-label="Restore default image"
-                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/45 bg-[#F2E9DC] text-[#4A0E1C] transition hover:bg-[#E7DAC6] disabled:opacity-50"
+                  className="flex h-11 w-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-[#C49A45]/45 bg-[#F2E9DC] text-[#4A0E1C] transition hover:bg-[#E7DAC6] active:bg-[#DCD0BA] disabled:opacity-50"
                 >
                   {status === 'resetting' ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <RotateCcw className="h-3.5 w-3.5" />
+                    <RotateCcw className="h-4 w-4" />
                   )}
                 </button>
               )}
@@ -247,16 +270,16 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
                 type="button"
                 disabled={status === 'uploading'}
                 onClick={handlePublish}
-                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#4A0E1C] px-4 py-2.5 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#F7E09E] shadow-sm transition hover:bg-[#611526] disabled:opacity-60"
+                className="flex min-h-[44px] flex-1 cursor-pointer touch-manipulation select-none items-center justify-center gap-2 rounded-full bg-[#4A0E1C] px-4 py-2.5 text-[11.5px] font-semibold tracking-[0.15em] uppercase text-[#F7E09E] shadow-sm transition hover:bg-[#611526] active:bg-[#3A0A16] disabled:opacity-60"
               >
                 {status === 'uploading' ? (
                   <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                     <span>Saving...</span>
                   </>
                 ) : (
                   <>
-                    <Upload className="h-3.5 w-3.5" />
+                    <Upload className="h-4 w-4" />
                     <span>Save Live</span>
                   </>
                 )}
@@ -270,7 +293,7 @@ function ImageSlotCard({ item, password, currentSrc, isCustom, onChanged }) {
                   setStatus('idle');
                 }}
                 aria-label="Cancel new image"
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#C49A45]/45 bg-[#F2E9DC] text-[#4A0E1C] transition hover:bg-[#E7DAC6] disabled:opacity-50"
+                className="flex h-11 w-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-[#C49A45]/45 bg-[#F2E9DC] text-[#4A0E1C] transition hover:bg-[#E7DAC6] active:bg-[#DCD0BA] disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -292,7 +315,7 @@ export default function AdminPanel() {
   const [authError, setAuthError] = useState('');
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(SESSION_KEY);
+    const saved = readSavedPassword();
     if (!saved) return;
     setAuthLoading(true);
     callAdminApi({ action: 'verify', password: saved })
@@ -302,7 +325,7 @@ export default function AdminPanel() {
         refresh();
       })
       .catch(() => {
-        sessionStorage.removeItem(SESSION_KEY);
+        savePassword('');
       })
       .finally(() => setAuthLoading(false));
   }, []);
@@ -313,7 +336,7 @@ export default function AdminPanel() {
     setAuthLoading(true);
     try {
       await callAdminApi({ action: 'verify', password: inputPassword });
-      sessionStorage.setItem(SESSION_KEY, inputPassword);
+      savePassword(inputPassword);
       setPassword(inputPassword);
       setAuthenticated(true);
       setInputPassword('');
@@ -326,31 +349,41 @@ export default function AdminPanel() {
   };
 
   const handleLogout = () => {
-    sessionStorage.removeItem(SESSION_KEY);
+    savePassword('');
     setPassword('');
     setAuthenticated(false);
   };
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#2B0710] px-4 py-8 text-[#2F1D1E] sm:px-6">
-      <div className="mx-auto max-w-5xl">
+    <div
+      className="min-h-[100dvh] w-full overflow-x-clip bg-[#2B0710] text-[#2F1D1E]"
+      style={{
+        touchAction: 'pan-y',
+        WebkitOverflowScrolling: 'touch',
+        paddingTop: 'max(1.25rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(2rem, env(safe-area-inset-bottom))',
+        paddingLeft: 'max(1rem, env(safe-area-inset-left))',
+        paddingRight: 'max(1rem, env(safe-area-inset-right))',
+      }}
+    >
+      <div className="mx-auto max-w-3xl">
         {/* Top Bar */}
-        <header className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8CC82]/35 bg-[#3A0A16]/90 px-5 py-4 text-[#FAF6F0] shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+        <header className="mb-6 flex flex-col gap-3.5 rounded-2xl border border-[#E8CC82]/35 bg-[#3A0A16]/90 px-4 py-4 text-[#FAF6F0] shadow-[0_12px_32px_rgba(0,0,0,0.35)] sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <div>
-            <p className="font-cinzel text-[10px] font-semibold tracking-[0.34em] uppercase text-[#E8CC82]">
+            <p className="font-cinzel text-[9.5px] font-semibold tracking-[0.3em] uppercase text-[#E8CC82] sm:text-[10px]">
               Vandip &amp; Hiral &bull; Wedding Invite
             </p>
-            <h1 className="font-serif-editorial mt-0.5 text-2xl font-semibold text-[#FFF6E5]">
+            <h1 className="font-serif-editorial mt-0.5 text-[1.45rem] font-semibold text-[#FFF6E5] sm:text-2xl">
               Manage Photos
             </h1>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className={`grid gap-2 sm:flex sm:items-center ${authenticated ? 'grid-cols-2' : 'grid-cols-1'}`}>
             <a
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8CC82]/45 bg-[#FAF6F0]/10 px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#F5DF9F] transition hover:bg-[#FAF6F0]/20"
+              className="inline-flex min-h-[42px] touch-manipulation items-center justify-center gap-1.5 rounded-full border border-[#E8CC82]/45 bg-[#FAF6F0]/10 px-4 py-2 text-[11px] font-medium tracking-[0.12em] uppercase whitespace-nowrap text-[#F5DF9F] transition hover:bg-[#FAF6F0]/20 active:bg-[#FAF6F0]/25"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
               <span>View Invite</span>
             </a>
 
@@ -358,9 +391,9 @@ export default function AdminPanel() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E8CC82]/35 bg-[#26050D] px-4 py-2 text-[11px] font-medium tracking-[0.14em] uppercase text-[#FAF6F0]/90 transition hover:bg-[#4A0E1C]"
+                className="inline-flex min-h-[42px] cursor-pointer touch-manipulation items-center justify-center gap-1.5 rounded-full border border-[#E8CC82]/35 bg-[#26050D] px-4 py-2 text-[11px] font-medium tracking-[0.12em] uppercase whitespace-nowrap text-[#FAF6F0]/90 transition hover:bg-[#4A0E1C] active:bg-[#571222]"
               >
-                <LogOut className="h-3.5 w-3.5 text-[#E8CC82]" />
+                <LogOut className="h-3.5 w-3.5 shrink-0 text-[#E8CC82]" />
                 <span>Log Out</span>
               </button>
             )}
@@ -369,7 +402,7 @@ export default function AdminPanel() {
 
         {/* PASSWORD LOGIN */}
         {!authenticated ? (
-          <div className="mx-auto max-w-sm rounded-3xl border border-[#E8CC82]/45 bg-[#FAF6F0] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-8">
+          <div className="mx-auto mt-6 max-w-sm rounded-3xl border border-[#E8CC82]/45 bg-[#FAF6F0] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:mt-10 sm:p-8">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C49A45]/50 bg-[#4A0E1C] text-[#F5DF9F]">
               <Lock className="h-6 w-6" />
             </div>
@@ -390,6 +423,7 @@ export default function AdminPanel() {
                   Password
                 </label>
                 <div className="relative">
+                  {/* text-[16px] prevents iPhone Safari auto-zoom on focus */}
                   <input
                     id="admin-password"
                     type={showPassword ? 'text' : 'password'}
@@ -398,21 +432,25 @@ export default function AdminPanel() {
                     onChange={(e) => setInputPassword(e.target.value)}
                     placeholder="Enter password"
                     autoComplete="current-password"
-                    className="w-full rounded-xl border border-[#C49A45]/45 bg-white py-3 pr-11 pl-3.5 text-[14px] text-[#2F1D1E] placeholder-[#9C8285] focus:border-[#4A0E1C] focus:outline-none"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="go"
+                    className="h-12 w-full rounded-xl border border-[#C49A45]/45 bg-white pr-12 pl-3.5 text-[16px] text-[#2F1D1E] placeholder-[#9C8285] focus:border-[#4A0E1C] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#6E5255] hover:text-[#4A0E1C]"
+                    className="absolute top-1/2 right-0.5 flex h-11 w-11 -translate-y-1/2 cursor-pointer touch-manipulation items-center justify-center rounded-xl text-[#6E5255] hover:text-[#4A0E1C]"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showPassword ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
                   </button>
                 </div>
               </div>
 
               {authError && (
-                <div className="flex items-start gap-2 rounded-xl border border-red-700/25 bg-red-50 px-3 py-2.5 text-[12px] text-red-800">
+                <div className="flex items-start gap-2 rounded-xl border border-red-700/25 bg-red-50 px-3 py-2.5 text-[12.5px] text-red-800 break-words">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{authError}</span>
                 </div>
@@ -421,7 +459,7 @@ export default function AdminPanel() {
               <button
                 type="submit"
                 disabled={authLoading}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#4A0E1C] px-5 py-3 text-[11.5px] font-semibold tracking-[0.22em] uppercase text-[#F7E09E] shadow-[0_10px_24px_rgba(74,14,28,0.28)] transition hover:bg-[#611526] disabled:opacity-60"
+                className="flex min-h-[46px] w-full cursor-pointer touch-manipulation select-none items-center justify-center gap-2 rounded-full bg-[#4A0E1C] px-5 py-3 text-[12px] font-semibold tracking-[0.22em] uppercase text-[#F7E09E] shadow-[0_10px_24px_rgba(74,14,28,0.28)] transition hover:bg-[#611526] active:bg-[#3A0A16] disabled:opacity-60"
               >
                 {authLoading ? (
                   <>
@@ -443,7 +481,7 @@ export default function AdminPanel() {
             {SECTIONS.map((section) => (
               <div key={section.group}>
                 <div className="mb-4 flex items-center gap-3">
-                  <h2 className="font-cinzel text-[12px] font-semibold tracking-[0.26em] uppercase text-[#F5DF9F]">
+                  <h2 className="font-cinzel text-[11.5px] font-semibold tracking-[0.26em] uppercase text-[#F5DF9F] sm:text-[12px]">
                     {section.group}
                   </h2>
                   <span className="h-px flex-1 bg-gradient-to-r from-[#E8CC82]/45 to-transparent" />
