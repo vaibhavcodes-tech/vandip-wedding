@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import floralCorner from '../assets/floral-corner.png';
+import WaxSealCrest from './WaxSealCrest';
 import { WEDDING } from '../data/weddingData';
 
 function GoldChandelier() {
@@ -346,12 +347,8 @@ export default function ClosingWreath() {
                 transition={{ duration: 2.3, repeat: Infinity, ease: 'easeInOut' }}
                 className="wax-seal flex h-24 w-24 items-center justify-center rounded-full border border-[#FFF0BD]/70 shadow-[0_14px_34px_rgba(0,0,0,0.65)]"
               >
-                <div className="wax-seal-inner flex h-[84%] w-[84%] items-center justify-center rounded-full border border-[#785212]/45">
-                  <span className="font-cinzel flex items-center justify-center gap-0.5 text-[1.05rem] leading-none font-semibold tracking-[0.06em] text-[#4A2D06]">
-                    <span>V</span>
-                    <span className="font-serif-editorial text-[0.95rem] italic font-normal">&amp;</span>
-                    <span>H</span>
-                  </span>
+                <div className="wax-seal-inner flex h-[86%] w-[86%] items-center justify-center rounded-full border border-[#785212]/45">
+                  <WaxSealCrest className="h-16 w-16" />
                 </div>
               </motion.div>
 

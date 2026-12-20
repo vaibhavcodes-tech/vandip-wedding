@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import envelopeBg from '../assets/envelope-bg.jpg';
 import templeArch from '../assets/temple-arch.jpg';
+import WaxSealCrest from './WaxSealCrest';
 import { WEDDING } from '../data/weddingData';
 
 export default function EnvelopeGate({ isOpen, onOpen }) {
@@ -198,14 +199,8 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 }
                 transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
               >
-                <div className="wax-seal-inner flex h-[84%] w-[84%] items-center justify-center rounded-full border border-[#785212]/45">
-                  <span className="font-cinzel flex items-center justify-center gap-0.5 text-[1.15rem] leading-none font-semibold tracking-[0.06em] text-[#4A2D06] drop-shadow-[0_1px_0_rgba(255,244,204,0.65)]">
-                    <span>V</span>
-                    <span className="font-serif-editorial text-[1.05rem] italic font-normal opacity-90">
-                      &amp;
-                    </span>
-                    <span>H</span>
-                  </span>
+                <div className="wax-seal-inner flex h-[86%] w-[86%] items-center justify-center rounded-full border border-[#785212]/45">
+                  <WaxSealCrest className="h-[74px] w-[74px]" />
                 </div>
                 <span className="pointer-events-none absolute inset-0 rounded-full border border-dashed border-[#FFF1C4]/30" />
               </motion.button>
