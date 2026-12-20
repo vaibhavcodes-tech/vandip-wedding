@@ -161,20 +161,25 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               </div>
 
               <div className="relative mt-2 flex flex-col items-center">
-                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.26] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
+                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.24] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
                   {WEDDING.groom}
                 </p>
                 <span className="font-serif-editorial -my-2 text-[1.15rem] italic text-[#E8CC82] drop-shadow-[0_1px_6px_rgba(0,0,0,0.55)]">
                   &amp;
                 </span>
-                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.26] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
+                <p className="font-script px-2 py-0.5 text-[2.2rem] leading-[1.24] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
                   {WEDDING.bride}
                 </p>
               </div>
 
-              <p className="font-cinzel relative mt-2.5 rounded-full border border-[#E8CC82]/35 bg-[#2A060E]/45 px-3.5 py-1 text-[10px] font-medium tracking-[0.28em] text-[#F5E2AA] backdrop-blur-[2px]">
-                01 &bull; 02 &bull; 2027
-              </p>
+              {/* Clean borderless editorial date (no boxy dark pill, fits neatly inside V-flap) */}
+              <div className="relative mt-2.5 flex flex-col items-center gap-1">
+                <span className="h-px w-12 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
+                <p className="font-cinzel text-[9.5px] font-medium tracking-[0.3em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
+                  01 &middot; Feb &middot; 2027
+                </p>
+                <span className="h-px w-12 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
+              </div>
             </motion.div>
 
             {/* CENTRAL 3D METALLIC GOLD WAX SEAL — EXACT CENTER (50%, 50%) */}
@@ -216,22 +221,28 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               )}
             </div>
 
-            {/* Bottom Prompt CTA */}
+            {/* Bottom Prompt CTA — luxury champagne-ivory satin badge matching wax seal & inner cards */}
             <motion.div
-              className="safe-bottom pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center px-6 text-center"
+              className="safe-bottom pointer-events-none absolute inset-x-0 bottom-9 flex flex-col items-center px-6 text-center"
               animate={{ opacity: stage === 'opening' ? 0 : 1, y: stage === 'opening' ? 16 : 0 }}
               transition={{ duration: 0.45 }}
             >
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
+              <motion.button
+                type="button"
+                onClick={handleTapOpen}
+                animate={{ y: [0, -4, 0] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="flex items-center gap-2 rounded-full border border-[#E8CC82]/40 bg-[#26050D]/55 px-5 py-2.5 backdrop-blur-sm"
+                className="pointer-events-auto flex cursor-pointer items-center gap-2.5 rounded-full border border-[#E8CC82] bg-gradient-to-r from-[#F6EBD2] via-[#FFF9EC] to-[#F3E2BA] px-6 py-2.5 shadow-[0_10px_28px_rgba(12,1,5,0.5),inset_0_1px_0_rgba(255,255,255,0.85)] transition active:scale-95"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#E8CC82]" />
-                <span className="font-cinzel text-[11px] font-medium tracking-[0.26em] uppercase text-[#F9EED1]">
-                  Tap Seal to Open
+                <Sparkles className="h-3 w-3 text-[#967028]" />
+                <span className="font-cinzel text-[10.5px] font-semibold tracking-[0.28em] uppercase text-[#4A0E1C]">
+                  Tap to Open
                 </span>
-              </motion.div>
+                <Sparkles className="h-3 w-3 text-[#967028]" />
+              </motion.button>
+              <span className="font-serif-editorial mt-2 text-[12px] tracking-wide italic text-[#F5DF9F]/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+                You are warmly invited
+              </span>
             </motion.div>
           </div>
         </motion.div>
