@@ -72,7 +72,7 @@ export default function CoupleGallery() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7, delay: idx * 0.08 }}
-            className="group relative w-[78%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-t-[140px] rounded-b-[16px] border border-[#C49A45]/45 bg-[#EAE0D2] p-1.5 text-left shadow-[0_12px_30px_rgba(74,14,28,0.12)] sm:w-[72%]"
+            className="group relative w-[78%] shrink-0 cursor-pointer snap-center overflow-hidden rounded-t-[140px] rounded-b-[16px] border border-[#C49A45]/45 bg-[#EAE0D2] p-1.5 text-left sm:w-[72%]"
           >
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[132px] rounded-b-[10px]">
               <img
