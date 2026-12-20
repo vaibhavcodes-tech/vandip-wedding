@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, Phone } from 'lucide-react';
 import floralCrown from '../assets/floral-crown.png';
-import FloralCorners from './FloralCorners';
 import { WEDDING } from '../data/weddingData';
 
 export default function VenuesSection() {
@@ -10,9 +9,6 @@ export default function VenuesSection() {
       id="venues"
       className="relative overflow-hidden bg-gradient-to-b from-[#FAF6F0] via-[#F7EFE4] to-[#FAF6F0] px-6 pt-6 pb-14 text-center"
     >
-      {/* Both left & right mirrored floral corner sprays */}
-      <FloralCorners positions={['top-left', 'top-right']} size="w-28 sm:w-32" opacity={0.8} />
-
       {/* Big centered botanical floral crown rotated 180° upward right between the corner roses */}
       <div
         className="relative z-10 mx-auto mb-4 max-w-[300px]"
