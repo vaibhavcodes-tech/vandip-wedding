@@ -150,7 +150,7 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 }}
               />
 
-              <span className="font-cinzel text-gold-gradient relative text-[9.5px] font-semibold tracking-[0.38em] uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+              <span className="font-cinzel text-gold-shimmer relative text-[10px] font-semibold tracking-[0.34em] uppercase sm:text-[10.5px]">
                 Wedding Invitation
               </span>
 
@@ -167,7 +167,7 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
 
                 <div className="my-0.5 flex items-center gap-2.5">
                   <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#E8CC82]/85" />
-                  <span className="font-cinzel text-gold-gradient text-[9.5px] font-semibold tracking-[0.34em] uppercase drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+                  <span className="font-cinzel text-gold-shimmer text-[10px] font-semibold tracking-[0.32em] uppercase">
                     Weds
                   </span>
                   <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
@@ -181,7 +181,7 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
               {/* Clean compact date sitting high inside the wide V-flap with generous margin from both diagonal gold lines */}
               <div className="relative mt-1.5 flex flex-col items-center gap-1">
                 <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
-                <p className="font-cinzel text-gold-gradient whitespace-nowrap text-[9.5px] font-semibold tracking-[0.22em] uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                <p className="font-cinzel text-gold-shimmer whitespace-nowrap text-[10.5px] font-semibold tracking-[0.2em] uppercase">
                   01 &middot; Feb &middot; 2027
                 </p>
               </div>
@@ -246,7 +246,7 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#E8CC82]/80" />
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />
-                  <span className="font-cinzel text-gold-gradient text-[11px] font-semibold tracking-[0.34em] uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+                  <span className="font-cinzel text-gold-shimmer text-[11px] font-semibold tracking-[0.32em] uppercase">
                     Tap to Open
                   </span>
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#E8CC82]" />

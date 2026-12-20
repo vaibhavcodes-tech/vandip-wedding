@@ -73,11 +73,34 @@
     display: inline-block;
     padding: 0.26em 0.34em 0.34em;
     margin: -0.26em -0.34em -0.34em;
-    background: linear-gradient(135deg, #9f7529 0%, #e8cc82 38%, #c49a45 62%, #8e6720 100%);
+    background: linear-gradient(135deg, #c99b3d 0%, #f9e5a2 38%, #e2b859 64%, #c29234 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+  }
+
+  /* Bright shimmering 24k hot-foil gold specifically tuned for small thin text on dark maroon */
+  .text-gold-shimmer {
+    display: inline-block;
+    padding: 0.14em 0.18em;
+    margin: -0.14em -0.18em;
+    background: linear-gradient(
+      110deg,
+      #e2bc63 0%,
+      #fff0b8 28%,
+      #e8c46a 46%,
+      #fff5cc 64%,
+      #e2bc63 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 1px 1.5px rgba(10, 1, 4, 0.92))
+      drop-shadow(0 0 8px rgba(240, 204, 114, 0.38));
+    animation: gold-shimmer 4.8s ease-in-out infinite;
   }
 }
 
@@ -163,6 +186,15 @@
   }
   50% {
     transform: scale(1.16);
+  }
+}
+
+@keyframes gold-shimmer {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
   }
 }
 
