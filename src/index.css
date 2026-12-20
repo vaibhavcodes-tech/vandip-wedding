@@ -46,6 +46,13 @@
     padding: 0.14em 0.18em 0.2em;
   }
 
+  .font-handwriting {
+    font-family: 'Allura', cursive;
+    font-weight: 400;
+    line-height: 1.25;
+    padding: 0.08em 0.18em 0.12em;
+  }
+
   .font-sans-modern {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   }

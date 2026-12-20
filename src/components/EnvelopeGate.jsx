@@ -160,26 +160,26 @@ export default function EnvelopeGate({ isOpen, onOpen }) {
                 <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#E8CC82]/80" />
               </div>
 
-              <div className="relative mt-4 flex flex-col items-center gap-2">
-                <p className="font-serif-editorial text-[1.95rem] leading-none font-semibold tracking-[0.18em] uppercase text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.15rem]">
+              <div className="relative mt-2.5 flex flex-col items-center gap-0.5">
+                <p className="font-handwriting text-[2.6rem] tracking-[0.02em] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.85rem]">
                   {WEDDING.groom}
                 </p>
 
                 <div className="flex items-center gap-2.5">
                   <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#E8CC82]/85" />
-                  <span className="font-serif-editorial text-[1.1rem] leading-none italic text-[#F5DF9F] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+                  <span className="font-serif-editorial text-[1.15rem] leading-none italic text-[#F5DF9F] drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
                     &amp;
                   </span>
                   <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#E8CC82]/85" />
                 </div>
 
-                <p className="font-serif-editorial text-[1.95rem] leading-none font-semibold tracking-[0.18em] uppercase text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.15rem]">
+                <p className="font-handwriting text-[2.6rem] tracking-[0.02em] text-[#FFF6E5] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-[2.85rem]">
                   {WEDDING.bride}
                 </p>
               </div>
 
               {/* Clean borderless editorial date (fits neatly inside V-flap) */}
-              <div className="relative mt-4 flex flex-col items-center gap-1.5">
+              <div className="relative mt-2.5 flex flex-col items-center gap-1">
                 <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#E8CC82]/75 to-transparent" />
                 <p className="font-cinzel text-[9.5px] font-medium tracking-[0.3em] uppercase text-[#F5DF9F] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
                   01 &middot; Feb &middot; 2027
