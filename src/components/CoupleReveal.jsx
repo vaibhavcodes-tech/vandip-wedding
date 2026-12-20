@@ -26,9 +26,9 @@ export default function CoupleReveal() {
   const imageY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
 
   return (
-    <section className="relative flex flex-col items-center overflow-hidden px-6 pt-24 pb-16 text-center">
-      {/* Lush Burgundy, Ivory & Gold Floral Corner Vines */}
-      <FloralCorners positions={['top-left', 'top-right']} size="w-36 sm:w-40" />
+    <section className="relative -mt-px flex flex-col items-center overflow-hidden px-6 pt-20 pb-16 text-center">
+      {/* Lush Burgundy, Ivory & Gold Floral Corner Vines blooming seamlessly beneath the misty pond */}
+      <FloralCorners positions={['top-left', 'top-right']} size="w-32 sm:w-36" opacity="opacity-90" />
       {/* Editorial Header (slides in from opposite sides) */}
       <div className="flex flex-col items-center">
         <motion.p

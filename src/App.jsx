@@ -104,10 +104,6 @@ export default function App() {
         {/* Mobile-First Luxury Invitation Canvas (max 460px centered on desktop, full-bleed on phone) */}
         <main className="paper-ivory deckled-frame relative mx-auto w-full max-w-[460px] overflow-hidden sm:rounded-[28px]">
           <GanpatiHero />
-
-          {/* Subtle Editorial Hairline Divider */}
-          <div className="mx-auto h-px w-24 bg-gradient-to-r from-transparent via-[#C49A45]/55 to-transparent" />
-
           <CoupleReveal />
           <SaveTheDate />
           <CoupleGallery />

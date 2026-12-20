@@ -6,12 +6,12 @@ import { WEDDING } from '../data/weddingData';
 
 export default function GanpatiHero() {
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden px-8 pt-[19%] pb-28 text-center sm:pt-[18%] sm:pb-32">
-      {/* Full Royal Carved Temple Archway with Climbing Flowers, Sunbeams & Heart Swans */}
+    <section className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden px-8 pt-[18%] pb-36 text-center sm:aspect-[9/16] sm:min-h-[820px] sm:pt-[17%] sm:pb-44">
+      {/* Full Royal Carved Temple Archway — object-bottom keeps full swans & water reflections intact */}
       <img
         src={templeArch}
         alt="Carved royal temple archway with blooming flowers and white swans"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center select-none"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom select-none"
       />
 
       {/* Soft Luminous Center Feather so Lord Ganesha & Blessing Stay Ultra-Crisp */}
@@ -24,10 +24,14 @@ export default function GanpatiHero() {
         }}
       />
 
-      {/* Seamless gentle fade into next ivory section at bottom below swans */}
+      {/* Seamless misty fade blending the swan pond softly into the ivory linen section below */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#FAF6F0]/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-24 sm:h-28"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(250, 246, 240, 0) 0%, rgba(250, 246, 240, 0.25) 38%, rgba(250, 246, 240, 0.78) 76%, #FAF6F0 100%)',
+        }}
       />
 
       {/* Top Sacred Invocation — cleanly centered beneath the carved arch apex */}
