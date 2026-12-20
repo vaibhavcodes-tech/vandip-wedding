@@ -26,6 +26,20 @@ function safePasswordMatch(input, expected) {
   return crypto.timingSafeEqual(a, b);
 }
 
+async function deleteOldSlotBlobs(slotId, keepPathname) {
+  try {
+    const { blobs } = await list({ prefix: `wedding-images/${slotId}-` });
+    const urlsToDelete = blobs
+      .filter((b) => b.url && b.pathname !== keepPathname)
+      .map((b) => b.url);
+    if (urlsToDelete.length > 0) {
+      await del(urlsToDelete);
+    }
+  } catch {
+    // Non-fatal — manifest update already succeeded
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -64,7 +78,7 @@ export default async function handler(req, res) {
 
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return res.status(500).json({
-      error: 'Vercel Blob storage is not connected yet. Add a Blob store in Vercel → Storage.',
+      error: 'Vercel Blob storage is not connected yet. Redeploy once in Vercel.',
     });
   }
 
@@ -81,73 +95,62 @@ export default async function handler(req, res) {
       return res.status(413).json({ error: 'Image is too large. Please pick a smaller photo.' });
     }
 
-    const buffer = Buffer.from(base64Content, 'base64');
-    const filename = `wedding-images/${slotId}-${Date.now()}.${slot.ext}`;
-
-    const current = await readImageManifest();
-    const previousUrl = current[slotId];
-
-    // Upload the new image first (so the live slot never breaks if upload fails)
-    const uploaded = await put(filename, buffer, {
-      access: 'public',
-      contentType: slot.contentType,
-      addRandomSuffix: false,
-    });
-
-    const updated = { ...current, [slotId]: uploaded.url };
-
-    await put(MANIFEST_PATH, JSON.stringify(updated), {
-      access: 'public',
-      contentType: 'application/json',
-      allowOverwrite: true,
-      addRandomSuffix: false,
-    });
-
-    // AWAIT full cleanup of ALL old blobs for this slot so Vercel doesn't freeze before deletion finishes
     try {
-      const { blobs } = await list({ prefix: `wedding-images/${slotId}-` });
-      const urlsToDelete = new Set(
-        blobs.map((b) => b.url).filter((url) => url && url !== uploaded.url)
-      );
-      if (previousUrl && previousUrl !== uploaded.url) {
-        urlsToDelete.add(previousUrl);
-      }
-      if (urlsToDelete.size > 0) {
-        await del([...urlsToDelete]);
-      }
-    } catch {
-      // Non-fatal — new image is already live
-    }
+      const buffer = Buffer.from(base64Content, 'base64');
+      const filename = `wedding-images/${slotId}-${Date.now()}.${slot.ext}`;
+      const current = await readImageManifest();
 
-    return res.status(200).json({ ok: true, url: uploaded.url, images: updated });
+      // Upload to Private Vercel Blob store first (so live slot never breaks on error)
+      await put(filename, buffer, {
+        access: 'private',
+        contentType: slot.contentType,
+        addRandomSuffix: false,
+      });
+
+      // Serve via /api/images?file=... so Private Blob images render cleanly for every guest
+      const proxyUrl = `/api/images?file=${encodeURIComponent(filename)}`;
+      const updated = { ...current, [slotId]: proxyUrl };
+
+      await put(MANIFEST_PATH, JSON.stringify(updated), {
+        access: 'private',
+        contentType: 'application/json',
+        allowOverwrite: true,
+        addRandomSuffix: false,
+      });
+
+      // AWAIT deletion of all previous blobs for this slot so zero old files accumulate
+      await deleteOldSlotBlobs(slotId, filename);
+
+      return res.status(200).json({ ok: true, url: proxyUrl, images: updated });
+    } catch (err) {
+      return res.status(500).json({
+        error: err?.message || 'Failed to save image to storage.',
+      });
+    }
   }
 
   if (action === 'reset') {
-    const current = await readImageManifest();
-    const previousUrl = current[slotId];
-    const updated = { ...current };
-    delete updated[slotId];
-
-    await put(MANIFEST_PATH, JSON.stringify(updated), {
-      access: 'public',
-      contentType: 'application/json',
-      allowOverwrite: true,
-      addRandomSuffix: false,
-    });
-
-    // AWAIT deletion of all uploaded blobs for this slot to free storage immediately
     try {
-      const { blobs } = await list({ prefix: `wedding-images/${slotId}-` });
-      const urlsToDelete = new Set(blobs.map((b) => b.url).filter(Boolean));
-      if (previousUrl) urlsToDelete.add(previousUrl);
-      if (urlsToDelete.size > 0) {
-        await del([...urlsToDelete]);
-      }
-    } catch {
-      // Non-fatal
-    }
+      const current = await readImageManifest();
+      const updated = { ...current };
+      delete updated[slotId];
 
-    return res.status(200).json({ ok: true, images: updated });
+      await put(MANIFEST_PATH, JSON.stringify(updated), {
+        access: 'private',
+        contentType: 'application/json',
+        allowOverwrite: true,
+        addRandomSuffix: false,
+      });
+
+      // AWAIT deletion of all uploaded blobs for this slot immediately
+      await deleteOldSlotBlobs(slotId, null);
+
+      return res.status(200).json({ ok: true, images: updated });
+    } catch (err) {
+      return res.status(500).json({
+        error: err?.message || 'Failed to reset image.',
+      });
+    }
   }
 
   return res.status(400).json({ error: 'Unknown action.' });
